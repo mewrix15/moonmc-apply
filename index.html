@@ -94,6 +94,15 @@ dialog::backdrop{background:#02030acc}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 160px;background:#16a34a;padding:11px 22px;border-radius:99px;font-weight:600;transition:translate .35s;z-index:99}#toast.on{translate:-50% 0}
 .confetti{position:fixed;top:-14px;width:9px;height:14px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 .reveal{opacity:0;transform:translateY(46px);transition:.8s}.reveal.show{opacity:1;transform:none}
+.role{display:flex;flex-direction:column;cursor:default}
+.role h4{margin:14px 0 4px;font-size:13px;color:var(--k)}.role ul{list-style:none;color:var(--mut);font-size:14px}.role li::before{content:"✦ ";color:var(--k)}
+.role button{margin-top:auto;align-self:flex-start}.role ul:last-of-type{margin-bottom:18px}
+.need{font-size:22px;font-weight:600;margin-bottom:18px}.need b{display:inline-block;color:var(--a);text-shadow:0 0 18px var(--a);animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.stats{margin-bottom:24px}.stats .pill{cursor:default}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:12px 0;font-weight:800;color:var(--mut)}
+.marquee div{display:flex;width:max-content;animation:slide 30s linear infinite}.marquee span{padding-right:.4em;white-space:pre}
+@keyframes slide{to{transform:translateX(-50%)}}
 @media(max-width:800px){.role,.role:nth-child(-n+2){grid-column:span 6}#explorer,.team,.two,.id{grid-template-columns:1fr}nav{position:static;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -105,7 +114,7 @@ dialog::backdrop{background:#02030acc}
 <nav>
   <div class="logo"><img src="logo.png" alt="">🌙 MoonMC Network</div>
   <div class="tools">
-    <button class="pill" id="server" type="button"><i class="dot" id="mcDot"></i><span id="mcText">Server</span> · mc.moonmc.lk 📋</button>
+    <button class="pill" id="server" type="button"><i class="dot" id="mcDot"></i>mc.moonmc.lk<span id="mcText"></span> 📋</button>
     <a class="pill" href="https://discord.moonmc.lk" target="_blank" rel="noopener"><i class="dot" id="dcDot"></i><span id="dcText">Discord</span></a>
     <button class="pill" id="trackOpen" type="button">🔎 Track Application</button>
   </div>
@@ -116,13 +125,36 @@ dialog::backdrop{background:#02030acc}
   <img src="logo.png" alt="Moon MC Network logo">
   <h1>Staff Portal</h1>
   <p>Join the crew that keeps MoonMC shining. Pick a role, show us your skills, and follow your application live.</p>
+  <div class="need">We need a <b id="need">Developer</b></div>
+  <div class="row stats"><span class="pill">🧩 5 Open Roles</span><span class="pill">🎮 Cracked &amp; Premium</span><span class="pill">⚡ Fast Review</span></div>
   <div class="row"><a class="btn" href="#roles">Explore Roles</a><a class="btn ghost" href="#apply">Start Application</a></div>
 </header>
+<div class="marquee" aria-hidden="true"><div><span>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span><span>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span></div></div>
 
-<section id="roles" class="reveal">
+<section id="roles">
   <h2>Role Explorer</h2><p class="sub">Choose a role to see its perks and requirements</p>
-  <div class="bento" id="bento"></div>
-  <div class="box" id="explorer" aria-live="polite"></div>
+  <div class="bento">
+    <article class="box role" style="--k:#fbbf24"><span class="tag">OPEN</span><i>🤝</i><b>Helper</b><small>Guide new players and answer tickets</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Discord account</li><li>Patient and friendly</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Helper">Apply for this Role →</button></article>
+    <article class="box role" style="--k:#3b82f6"><span class="tag hot">HIGH PRIORITY</span><i>🛡️</i><b>Moderator</b><small>Keep chat and gameplay fair</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Knows the server rules</li><li>Can do screen-shares</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Moderator">Apply for this Role →</button></article>
+    <article class="box role" style="--k:#a855f7"><span class="tag hot">HIGH PRIORITY</span><i>⚙️</i><b>Developer</b><small>Proxy, plugins and performance</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>Paper / Purpur knowledge</li><li>Velocity or BungeeCord</li><li>Plugin configuration</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Developer">Apply for this Role →</button></article>
+    <article class="box role" style="--k:#22c55e"><span class="tag">OPEN</span><i>🏰</i><b>Builder</b><small>Spawns, maps and event arenas</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>WorldEdit or similar tools</li><li>Portfolio link</li><li>Creative eye</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Builder">Apply for this Role →</button></article>
+    <article class="box role" style="--k:#ec4899"><span class="tag">OPEN</span><i>🎬</i><b>Media</b><small>Videos, posts and promotions</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>YouTube or TikTok channel</li><li>Basic video editing</li><li>Regular uploads</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Media">Apply for this Role →</button></article>
+  </div>
 </section>
 
 <section class="reveal">
@@ -229,17 +261,8 @@ const form = $("#form"), sets = $$("fieldset"), msg = $("#msg");
 let step = 0;
 
 /* roles */
-$("#bento").innerHTML = Object.entries(ROLES).map(([n,r])=>`<button type="button" class="box role" data-role="${n}" style="--k:${r.k}"><span class="tag ${r.tag==="OPEN"?"":"hot"}">${r.tag}</span><i>${r.icon}</i><b>${n}</b><small>${r.text}</small></button>`).join("");
 form.role.innerHTML += Object.keys(ROLES).map(n=>`<option>${n}</option>`).join("");
-function explore(n){
-  const r = ROLES[n], x = $("#explorer"), list = a => a.map(v=>`<li>${v}</li>`).join("");
-  x.style.setProperty("--k", r.k);
-  x.innerHTML = `<div><h3>${r.icon} ${n} perks</h3><ul>${list(COMMON)}</ul></div><div><h3>Minimum requirements</h3><ul>${list(r.req)}</ul></div><button type="button" class="btn" id="choose">Apply for this Role →</button>`;
-  $("#choose").onclick = () => { pick(n); save(); show(sets[0].querySelector(":invalid") ? 0 : 1); $("#apply").scrollIntoView(); };
-  $$(".role").forEach(c=>c.classList.toggle("on", c.dataset.role===n));
-}
-$$(".role").forEach(c=>c.onclick=()=>explore(c.dataset.role));
-explore("Developer");
+$$(".role button").forEach(b => b.onclick = () => { pick(b.dataset.role); save(); show(sets[0].querySelector(":invalid") ? 0 : 1); $("#apply").scrollIntoView(); });
 
 function pick(n){
   if (form.role.dataset.shown === n) return;
@@ -249,6 +272,10 @@ function pick(n){
   $("#proofLabel").textContent = n === "Builder" ? "Portfolio / screenshot link (required)" : "Proof / portfolio link (optional)";
 }
 form.role.onchange = () => { pick(form.role.value); save(); };
+
+/* hero role text */
+let ri = 2;
+setInterval(() => { const names = Object.keys(ROLES), el = $("#need"); ri = (ri+1) % names.length; el.replaceWith(Object.assign(el.cloneNode(), {textContent: names[ri]})); }, 2200);
 
 /* skin */
 let timer;
@@ -399,7 +426,7 @@ $("#server").onclick = () => copy("mc.moonmc.lk");
 $("#copyId").onclick = () => copy($("#newId").textContent);
 fetch("https://api.mcsrvstat.us/3/mc.moonmc.lk").then(r=>r.json()).then(d=>{
   if (d.online) $("#mcDot").classList.add("up");
-  $("#mcText").textContent = d.online ? `${d.players?.online ?? 0} online` : "Offline";
+  $("#mcText").textContent = d.online ? " • Online" : " • Offline";
 }).catch(()=>{});
 fetch(`https://discord.com/api/guilds/${DISCORD_GUILD}/widget.json`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   $("#dcDot").classList.add("up"); $("#dcText").textContent = `Discord · ${d.presence_count} online`;
