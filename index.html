@@ -86,9 +86,81 @@ dialog h3{margin-bottom:8px}dialog p{color:var(--mut);margin:10px 0}
 .code{font:800 26px ui-monospace,monospace;letter-spacing:2px;color:var(--a);margin:14px 0}
 #toast{position:fixed;bottom:24px;left:50%;translate:-50% 150px;background:#16a34a;padding:11px 22px;border-radius:99px;font-weight:600;transition:translate .35s;z-index:20}
 #toast.on{translate:-50% 0}
+
+/* ===== v3 ===== */
+html,body{overflow-x:clip}
+#loader{position:fixed;inset:0;z-index:100;background:#070913;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .5s,visibility .5s;animation:bye 0s 4s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+#loader.off{opacity:0;visibility:hidden}
+#loader img{width:150px;animation:float 1.8s ease-in-out infinite}
+#loader i{width:200px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b),var(--c)) 0/0 100% no-repeat #ffffff14;animation:load .9s forwards}
+@keyframes load{to{background-size:100% 100%}}
+#scroll{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,#fbbf24,#ec4899,#a855f7,#3b82f6);box-shadow:0 0 14px #a855f7}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(#a5b4fc12 1px,transparent 1px),linear-gradient(90deg,#a5b4fc12 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(transparent 30%,#000);transform:perspective(500px) rotateX(35deg) scale(1.6);transform-origin:bottom}
+.shoot{position:fixed;z-index:-1;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:35deg;animation:shoot 7s linear infinite;opacity:0;pointer-events:none}
+@keyframes shoot{0%{translate:0 0;opacity:0}3%{opacity:1}14%,100%{translate:520px 364px;opacity:0}}
+.wrap{width:min(1180px,92%)}
+header.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;text-align:left;padding:60px 0 40px;min-height:calc(100vh - 100px)}
+.hero h1{font-size:clamp(44px,6.6vw,88px);letter-spacing:-2px}
+.hero p{margin:20px 0;font-size:19px}
+.hero .row{justify-content:flex-start}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;border:1px solid #22c55e55;background:#22c55e14;color:#86efac;font-weight:600;font-size:13px;letter-spacing:1px;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #22c55eaa}100%{box-shadow:0 0 0 12px #22c55e00}}
+.type{font-size:24px;font-weight:600;min-height:34px;margin-top:14px}
+.type b{color:var(--a);border-right:3px solid var(--a);padding-right:3px}
+.stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.stats div{padding:14px 22px;border-radius:18px;min-width:120px}
+.stats strong{display:block;font-size:30px;font-weight:800;color:#fff}
+.stats span{color:var(--mut);font-size:13px}
+.stage{position:relative;aspect-ratio:1;display:grid;place-items:center;transition:transform .2s ease-out}
+.stage .hero-logo{width:78%;margin:0;position:relative;z-index:2}
+.orbit{position:absolute;inset:4%;border-radius:50%;border:1px dashed #a5b4fc44;animation:spin 30s linear infinite}
+.orbit.o2{inset:17%;border-style:solid;border-color:#a855f733;animation-duration:18s;animation-direction:reverse}
+.orbit::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:0 0 20px var(--c)}
+@keyframes spin{to{rotate:360deg}}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:cube 11s linear infinite;z-index:3}
+.cube i{position:absolute;inset:0;background:var(--f);border:2px solid #0004;transform:rotateY(var(--r)) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:#4ade80}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes cube{from{transform:rotateX(-22deg) rotateY(0) translateY(0)}50%{transform:rotateX(-22deg) rotateY(180deg) translateY(-22px)}to{transform:rotateX(-22deg) rotateY(360deg) translateY(0)}}
+.marquee{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);rotate:-1.5deg;background:linear-gradient(90deg,#4f46e5,#a855f7,#ec4899);padding:14px 0;font-weight:800;letter-spacing:3px;white-space:nowrap;box-shadow:0 10px 50px #a855f755}
+.marquee div{display:inline-block;animation:run 25s linear infinite}
+@keyframes run{to{translate:-50% 0}}
+h2{font-size:clamp(32px,5vw,50px);font-weight:800;margin:100px 0 10px;letter-spacing:-1px}
+.sub{text-align:center;color:var(--mut);margin-bottom:34px}
+.roles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{padding:32px 20px 24px;isolation:isolate;border:1px solid transparent;background:linear-gradient(#0d1126e8,#0d1126e8) padding-box,linear-gradient(160deg,var(--k),#ffffff14 40%,#ffffff0a 70%,var(--k)) border-box}
+.card.on{background:linear-gradient(color-mix(in srgb,var(--k) 22%,#0d1126),#0d1126) padding-box,linear-gradient(var(--k),var(--k)) border-box}
+.card span{font-size:52px;filter:drop-shadow(0 0 18px var(--k));transition:transform .3s}
+.card:hover span{transform:translateY(-8px) scale(1.18) rotate(-8deg)}
+.card b{font-size:23px}
+.card ul{list-style:none;text-align:left;margin:16px 0 4px;font-size:13px;color:var(--mut)}
+.card li{padding:5px 0;border-top:1px solid #ffffff10}
+.card li::before{content:"◆ ";color:var(--k)}
+.card u{display:block;text-decoration:none;margin-top:14px;font-weight:600;color:var(--k)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.timeline div{padding:26px 20px;transition:transform .3s}
+.timeline div:hover{transform:translateY(-8px)}
+.timeline em{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-style:normal;font-weight:800;background:linear-gradient(135deg,var(--b),var(--c));color:#0a0a1a;margin-bottom:16px}
+.timeline small{color:var(--mut);display:block;margin-top:6px}
+.steps{display:flex;justify-content:space-between;margin-bottom:16px;position:relative;z-index:1;font-size:13px;color:var(--mut)}
+.steps span{transition:.3s}.steps span.on{color:#fff;font-weight:600;text-shadow:0 0 16px var(--a)}
+.count{display:block;text-align:right;font-size:11px;opacity:.7}
+.faq{max-width:760px;margin:0 auto 70px;display:grid;gap:12px}
+details{padding:18px 22px;border-radius:18px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin-top:10px}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:200;pointer-events:none;animation:fall var(--t) linear forwards}
+@keyframes fall{to{translate:var(--x) 108vh;rotate:720deg}}
+@media(max-width:860px){header.hero{grid-template-columns:1fr;text-align:center}.stage{order:-1;max-width:380px;width:100%;margin:auto}.hero .row,.stats{justify-content:center}.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.timeline{grid-template-columns:1fr}nav{position:static;border-radius:24px;justify-content:center}}
 </style>
 </head>
 <body>
+<div id="loader"><img src="logo.png" alt=""><i></i></div>
+<div id="scroll"></div>
+<i class="shoot" style="top:8%;left:12%"></i><i class="shoot" style="top:25%;left:55%;animation-delay:2.6s"></i><i class="shoot" style="top:4%;left:72%;animation-delay:4.8s"></i>
 <canvas id="sky"></canvas>
 <div class="blob one"></div><div class="blob two"></div><div id="glow"></div>
 
@@ -102,30 +174,55 @@ dialog h3{margin-bottom:8px}dialog p{color:var(--mut);margin:10px 0}
   </div>
 </nav>
 
-<header>
-  <img class="hero-logo" src="logo.png" alt="Moon MC Network logo">
-  <h1>Join Our Staff Team</h1>
-  <p>Help us build the best Minecraft community under the moon. ✨</p>
-  <div class="row">
-    <a class="btn" href="#roles">Choose your role</a>
-    <button class="btn ghost" id="ip" type="button">📋 Copy server IP</button>
+<header class="hero">
+  <div>
+    <div class="badge"><i></i> STAFF APPLICATIONS OPEN</div>
+    <h1>Join the<br>Moon Crew</h1>
+    <div class="type">We need a <b id="typed">Developer</b></div>
+    <p>Help us build the best Minecraft community under the moon. Pick your role, show your skills, and join the team.</p>
+    <div class="row">
+      <a class="btn" href="#apply">🚀 Start Application</a>
+      <button class="btn ghost" id="ip" type="button">📋 mc.moonmc.lk</button>
+    </div>
+    <div class="stats">
+      <div class="glass"><strong data-n="5">5</strong><span>Open roles</span></div>
+      <div class="glass"><strong data-n="3">3</strong><span>Easy form steps</span></div>
+      <div class="glass"><strong id="players">–</strong><span>Players online</span></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="orbit"></div><div class="orbit o2"></div>
+    <img class="hero-logo" src="logo.png" alt="Moon MC Network logo">
+    <div class="cube" style="top:8%;left:6%;--s:44px;--f:#8b5a2b;animation-delay:0s"><i style="--r:0deg"></i><i style="--r:90deg"></i><i style="--r:180deg"></i><i style="--r:270deg"></i><i></i><i></i></div><div class="cube" style="bottom:14%;right:4%;--s:56px;--f:#64748b;animation-delay:-4s"><i style="--r:0deg"></i><i style="--r:90deg"></i><i style="--r:180deg"></i><i style="--r:270deg"></i><i></i><i></i></div><div class="cube" style="bottom:6%;left:14%;--s:30px;--f:#38bdf8;animation-delay:-7s"><i style="--r:0deg"></i><i style="--r:90deg"></i><i style="--r:180deg"></i><i style="--r:270deg"></i><i></i><i></i></div>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </div></div>
 
 <section id="roles" class="reveal">
-  <h2>Open Positions</h2>
+  <h2>Choose Your Class</h2><p class="sub">Tap a card to select it and jump to the form</p>
   <div class="roles">
-    <button type="button" class="card glass" data-role="Helper" style="--k:#fbbf24"><span>🤝</span><b>Helper</b><small>Guide new players and answer tickets</small><br><em>OPEN</em></button>
-    <button type="button" class="card glass" data-role="Moderator" style="--k:#3b82f6"><span>🛡️</span><b>Moderator</b><small>Keep chat and gameplay fair</small><br><em class="hot">HIGH PRIORITY</em></button>
-    <button type="button" class="card glass" data-role="Developer" style="--k:#a855f7"><span>⚙️</span><b>Developer</b><small>Plugins, setup and configuration</small><br><em class="hot">HIGH PRIORITY</em></button>
-    <button type="button" class="card glass" data-role="Builder" style="--k:#22c55e"><span>🏰</span><b>Builder</b><small>Design spawns, maps and events</small><br><em>OPEN</em></button>
-    <button type="button" class="card glass" data-role="Media" style="--k:#ec4899"><span>🎬</span><b>Media</b><small>Videos, posts and promotions</small><br><em>OPEN</em></button>
+    <button type="button" class="card glass" data-role="Helper" style="--k:#fbbf24"><span>🤝</span><b>Helper</b><small>Guide new players and answer tickets</small><br><em>OPEN</em><ul><li>Welcome new players</li><li>Answer tickets</li><li>Report problems</li></ul><u>Apply →</u></button>
+    <button type="button" class="card glass" data-role="Moderator" style="--k:#3b82f6"><span>🛡️</span><b>Moderator</b><small>Keep chat and gameplay fair</small><br><em class="hot">HIGH PRIORITY</em><ul><li>Handle rule breakers</li><li>Screen-share checks</li><li>Keep chat clean</li></ul><u>Apply →</u></button>
+    <button type="button" class="card glass" data-role="Developer" style="--k:#a855f7"><span>⚙️</span><b>Developer</b><small>Plugins, setup and configuration</small><br><em class="hot">HIGH PRIORITY</em><ul><li>Proxy and backend setup</li><li>Plugin configuration</li><li>Performance tuning</li></ul><u>Apply →</u></button>
+    <button type="button" class="card glass" data-role="Builder" style="--k:#22c55e"><span>🏰</span><b>Builder</b><small>Design spawns, maps and events</small><br><em>OPEN</em><ul><li>Spawns and lobbies</li><li>Event maps</li><li>PvP arenas</li></ul><u>Apply →</u></button>
+    <button type="button" class="card glass" data-role="Media" style="--k:#ec4899"><span>🎬</span><b>Media</b><small>Videos, posts and promotions</small><br><em>OPEN</em><ul><li>Videos and shorts</li><li>Social posts</li><li>Event promotion</li></ul><u>Apply →</u></button>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 style="text-align:center">Your Journey</h2><p class="sub">From application to staff tag</p>
+  <div class="timeline">
+    <div class="glass"><em>1</em><b>Apply</b><small>Fill in the form and save your tracking ID.</small></div>
+    <div class="glass"><em>2</em><b>Review</b><small>The team reads your answers.</small></div>
+    <div class="glass"><em>3</em><b>Ticket chat</b><small>Open a ticket on our Discord to talk with us.</small></div>
+    <div class="glass"><em>4</em><b>Result</b><small>Check your status with Track Application.</small></div>
   </div>
 </section>
 
 <section id="apply" class="reveal">
   <h2>Application Form</h2>
   <form class="form glass" id="form" novalidate>
+    <div class="steps"><span class="on">👤 About you</span><span>💼 Experience</span><span>💬 Questions</span></div>
     <div class="bar"><div id="prog"></div></div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
 
@@ -181,6 +278,15 @@ dialog h3{margin-bottom:8px}dialog p{color:var(--mut);margin:10px 0}
   <button type="button" class="pill" data-close>Close</button>
 </dialog>
 <div id="toast" role="status">Copied! ✓</div>
+<div class="wrap"><section class="reveal">
+  <h2 style="text-align:center">FAQ</h2><p class="sub">Quick answers</p>
+  <div class="faq">
+    <details class="glass"><summary>How old do I need to be?</summary><p>The form accepts ages 13 and up, which is Discord's minimum in most countries.</p></details>
+    <details class="glass"><summary>How do I check my application?</summary><p>Press Track Application at the top and enter your MOON ID.</p></details>
+    <details class="glass"><summary>Can I apply again?</summary><p>You can send another application after 24 hours.</p></details>
+    <details class="glass"><summary>Is my form saved if I close the page?</summary><p>Yes, your draft stays in this browser until you submit it.</p></details>
+  </div>
+</section></div>
 <footer>© Moon MC Network · mc.moonmc.lk</footer>
 
 <script>
@@ -194,6 +300,7 @@ let step = 0;
 function show(n){
   step = n;
   sets.forEach((f,i)=>f.classList.toggle("on", i===n));
+  $$(".steps span").forEach((x,i)=>x.classList.toggle("on", i===n));
   $("#prog").style.width = (n+1)/sets.length*100 + "%";
   $("#back").style.visibility = n ? "visible" : "hidden";
   $("#next").textContent = n === sets.length-1 ? "Submit 🚀" : "Next →";
@@ -252,7 +359,7 @@ form.onsubmit = async e => {
     const out = await r.json();
     store.set(); form.reset(); show(0); pick(""); skin("");
     msg.textContent = wait();
-    $("#newId").textContent = out.id; $("#done").showModal();
+    clearDraft(); party(); $("#newId").textContent = out.id; $("#done").showModal();
   } catch {
     msg.textContent = "❌ Could not send your application. Wait a minute and try again, or open a ticket on our Discord.";
   }
@@ -288,6 +395,7 @@ $("#trackForm").onsubmit = async e => {
 
 fetch("https://api.mcsrvstat.us/3/mc.moonmc.lk").then(r=>r.json()).then(d=>{
   $("#dot").classList.add(d.online ? "up" : "down");
+  $("#players").textContent = d.online ? d.players?.online ?? 0 : "Off";
   $("#online").textContent = d.online ? `${d.players?.online ?? 0} online` : "Offline";
 }).catch(()=>$("#online").textContent = "Server");
 
@@ -297,7 +405,7 @@ function pick(role){
   $$(".card").forEach(c=>c.classList.toggle("on", c.dataset.role===role));
 }
 $$(".card").forEach(c=>{
-  c.onclick = () => { pick(c.dataset.role); $("#apply").scrollIntoView(); };
+  c.onclick = () => { pick(c.dataset.role); counters(); saveDraft(); $("#apply").scrollIntoView(); };
   c.addEventListener("pointermove", e=>{
     const r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
     c.style.transform=`perspective(700px) rotateX(${(.5-y/r.height)*14}deg) rotateY(${(x/r.width-.5)*14}deg) translateY(-6px)`;
@@ -312,6 +420,52 @@ $$(".card,.form").forEach(el=>el.addEventListener("pointermove",e=>{
   el.style.setProperty("--y",e.clientY-r.top+"px");
 }));
 addEventListener("pointermove",e=>{$("#glow").style.left=e.clientX+"px";$("#glow").style.top=e.clientY+"px"});
+
+// loader, scroll bar, typing, parallax
+const hideLoader = () => setTimeout(()=>$("#loader").classList.add("off"), 700);
+document.readyState === "complete" ? hideLoader() : addEventListener("load", hideLoader);
+addEventListener("scroll",()=>{$("#scroll").style.width = scrollY/(document.documentElement.scrollHeight-innerHeight)*100+"%"},{passive:true});
+const words=["Developer","Moderator","Builder","Helper","Content Creator"]; let wi=0, ci=words[0].length, del=true;
+(function type(){
+  const w=words[wi]; ci+=del?-1:1; $("#typed").textContent=w.slice(0,ci);
+  let t=del?45:90;
+  if(!del&&ci===w.length){del=true;t=1500} else if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+  setTimeout(type,t);
+})();
+addEventListener("pointermove",e=>{
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  $("#stage").style.transform=`perspective(900px) rotateY(${(e.clientX/innerWidth-.5)*14}deg) rotateX(${(.5-e.clientY/innerHeight)*10}deg)`;
+});
+
+// character counters and draft autosave
+const DRAFT="moonmc-draft";
+function counters(){
+  $$("textarea").forEach(t=>{
+    let c=t.nextElementSibling;
+    if(!c){c=document.createElement("small");c.className="count";t.after(c)}
+    c.textContent=t.value.length+"/"+t.maxLength;
+  });
+}
+function saveDraft(){ try{localStorage.setItem(DRAFT,JSON.stringify(Object.fromEntries(new FormData(form))))}catch{} }
+function clearDraft(){ try{localStorage.removeItem(DRAFT)}catch{} counters(); }
+form.addEventListener("input",()=>{counters();saveDraft()});
+form.role.addEventListener("change",counters);
+try{
+  const d=JSON.parse(localStorage.getItem(DRAFT));
+  if(d){
+    if(d.role) pick(d.role);
+    for(const [k,v] of Object.entries(d)) if(k!=="website" && form.elements[k]) form.elements[k].value=v;
+    skin(d.ign||"");
+  }
+}catch{}
+counters();
+function party(){
+  for(let i=0;i<140;i++){
+    const c=document.createElement("i"); c.className="confetti";
+    c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 65%);--t:${2+Math.random()*2}s;--x:${Math.random()*200-100}px;animation-delay:${Math.random()*.6}s`;
+    $("#done").append(c); setTimeout(()=>c.remove(),5000);
+  }
+}
 
 const io = new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.08});
 $$(".reveal").forEach(el=>io.observe(el));
