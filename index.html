@@ -450,10 +450,23 @@ function render(){
       <button type="button" class="pill" data-set="Accepted">✅ Accept</button>
       <button type="button" class="pill" data-set="Interview">💬 Invite to Interview</button>
       <button type="button" class="pill" data-set="Rejected">❌ Reject</button>
+      <button type="button" class="pill" data-del style="border-color:#ef4444;color:#fca5a5">🗑️ Delete</button>
     </div><div class="sent" style="margin:12px 0 0;justify-content:flex-start"></div></details>`).join("");
   $("#more").hidden = apps.length >= total;
 }
 $("#list").onclick = async e => {
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = "⚠️ Click again to delete"; setTimeout(()=>{ delete del.dataset.sure; del.textContent = "🗑️ Delete"; }, 4000); return; }
+    const id = del.closest(".app").dataset.id;
+    del.disabled = true;
+    try {
+      await api("/admin/delete",{id});
+      apps = apps.filter(a=>a.id!==id); total--; render();
+      $("#adminMsg").textContent = `${id} deleted ✓`;
+    } catch (err) { del.disabled = false; $("#adminMsg").textContent = err.message; }
+    return;
+  }
   const b = e.target.closest("[data-set]"); if (!b) return;
   const card = b.closest(".app"), app = apps.find(a=>a.id===card.dataset.id), note = card.querySelector("textarea").value;
   const all = [...card.querySelectorAll("[data-set]")];

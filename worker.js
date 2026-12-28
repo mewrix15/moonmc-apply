@@ -94,6 +94,13 @@ export default {
         const apps = await Promise.all(keys.slice(offset, offset + 40).map(async (k) => Object.assign({ id: k.name }, await env.APPS.get(k.name, "json"))));
         return json({ apps: apps, total: keys.length });
       }
+      if (url.pathname === "/admin/delete" && req.method === "POST") {
+        let u;
+        try { u = await req.json(); } catch (e) { return json({ error: "bad json" }, 400); }
+        if (!u || !isId(u.id)) return json({ error: "bad request" }, 400);
+        await env.APPS.delete(u.id);
+        return json({ ok: true });
+      }
       if (url.pathname === "/admin/update" && req.method === "POST") {
         let u;
         try { u = await req.json(); } catch (e) { return json({ error: "bad json" }, 400); }
