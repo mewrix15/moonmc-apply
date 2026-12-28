@@ -1,5 +1,6 @@
 name = "moonmc-apply"
 main = "worker.js"
+account_id = "89d65b288e8413c21e456879a75a8c42"
 compatibility_date = "2026-12-01"
 
 # Secrets (set in Cloudflare): WEBHOOK, ADMIN_KEY

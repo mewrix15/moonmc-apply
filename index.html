@@ -17,7 +17,7 @@ body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--tx
 #sky{position:fixed;inset:0;z-index:-2}
 .wrap{width:min(1160px,92%);margin:auto}
 a{color:inherit}
-nav{position:sticky;top:12px;z-index:20;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:22px;background:#0a0d1cf2;border:1px solid var(--line)}
+nav{position:sticky;top:12px;z-index:20;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:22px;background:#0a0d1cb3;border:1px solid #ffffff1a;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff1a}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800}.logo img{width:40px;height:40px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill{font:600 13px Outfit,system-ui,sans-serif;color:var(--txt);text-decoration:none;cursor:pointer;background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:9px 14px;transition:.25s}
@@ -105,6 +105,19 @@ dialog::backdrop{background:#02030acc}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(max-width:800px){.role,.role:nth-child(-n+2){grid-column:span 6}#explorer,.team,.two,.id{grid-template-columns:1fr}nav{position:static;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.box{background:linear-gradient(160deg,#ffffff12,#ffffff03 40%) padding-box,linear-gradient(#0b0f20cc,#0b0f20cc) padding-box,linear-gradient(#ffffff1a,#ffffff1a) border-box;box-shadow:inset 0 1px 0 #ffffff14}
+.role,.member,.btn,.pill{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.role:hover,.member:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 #ffffff22,0 0 34px color-mix(in srgb,var(--k) 45%,transparent)}
+.btn:hover,.pill:hover{transform:translateY(-4px)}
+.role::after,.member::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(240px circle at var(--x,50%) var(--y,0),#ffffff1f,transparent 65%)}
+.role:hover::after,.member:hover::after{opacity:1}
+dialog{background:#0a0e1fd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff1a,0 30px 90px #000c}
+dialog[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.hint{display:block;font-size:12px;margin-top:5px}
+.idf{position:relative}.help{position:absolute;right:0;top:-3px;width:22px;height:22px;border-radius:50%;border:1px solid var(--a);background:none;color:var(--a);cursor:help;font-weight:800}
+.tip{position:absolute;right:0;top:24px;z-index:5;width:min(280px,100%);padding:10px 12px;border-radius:12px;background:#111735;border:1px solid #ffffff1a;color:var(--txt);font-size:13px;display:none}
+.help:hover+.tip,.help:focus+.tip{display:block}
+.sent{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
 </style>
 </head>
 <body>
@@ -126,7 +139,7 @@ dialog::backdrop{background:#02030acc}
   <h1>Staff Portal</h1>
   <p>Join the crew that keeps MoonMC shining. Pick a role, show us your skills, and follow your application live.</p>
   <div class="need">We need a <b id="need">Developer</b></div>
-  <div class="row stats"><span class="pill">🧩 5 Open Roles</span><span class="pill">🎮 Cracked &amp; Premium</span><span class="pill">⚡ Fast Review</span></div>
+  <div class="row stats"><span class="pill">🧩 5 Open Roles</span><span class="pill">🎮 Cracked &amp; Premium</span><span class="pill">📡 Live Tracking</span></div>
   <div class="row"><a class="btn" href="#roles">Explore Roles</a><a class="btn ghost" href="#apply">Start Application</a></div>
 </header>
 <div class="marquee" aria-hidden="true"><div><span>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span><span>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span></div></div>
@@ -178,6 +191,9 @@ dialog::backdrop{background:#02030acc}
         <div>
           <label>Minecraft username<input name="ign" required maxlength="20" pattern="[A-Za-z0-9_.]{2,20}"></label>
           <label>Discord username<input name="discord" required maxlength="40"></label>
+          <label>Email address<input name="email" type="email" required maxlength="100" autocomplete="email" pattern="[^@ ]+@[^@ ]+\.[^@ ]{2,}"><span class="hint">Used to send your Application ID &amp; approval updates</span></label>
+          <div class="idf"><label>Discord User ID (optional, for DM updates)<input name="discordId" inputmode="numeric" maxlength="19" pattern="[0-9]{17,19}" title="17 to 19 digits"></label>
+            <button type="button" class="help" aria-label="How to find your Discord User ID">?</button><span class="tip">Discord Settings → Advanced → Developer Mode → Right-click your profile → Copy User ID. Our bot uses it to DM you updates. Join our Discord and allow DMs.</span></div>
           <div class="two">
             <label>Age<input name="age" type="number" min="13" max="80" required></label>
             <label>Time zone<input name="timezone" value="Asia/Colombo" required maxlength="40"></label>
@@ -200,7 +216,7 @@ dialog::backdrop{background:#02030acc}
       <label>ඔයාගේ යාළුවෙක්ම server rule එකක් කඩනවා දැක්කොත් ඔයා මොකද කරන්නේ?<textarea name="scenario" required maxlength="600"></textarea></label>
       <label>Why do you want to join MoonMC?<textarea name="why" required maxlength="600"></textarea></label>
       <div id="review"></div>
-      <label class="check"><input type="checkbox" required> My answers are true. I agree that staff can store and review them.</label>
+      <label class="check"><input type="checkbox" required> My answers are true. I agree that staff can store and review them, and contact me by email or Discord DM about this application.</label>
     </fieldset>
     <div class="nav"><button type="button" class="btn ghost" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
     <div id="msg" role="status"></div>
@@ -219,7 +235,8 @@ dialog::backdrop{background:#02030acc}
 
 <dialog id="done" class="center">
   <h2>🎉 Sent!</h2><div class="code" id="newId"></div>
-  <button class="btn" type="button" id="copyId">Copy Application ID</button>
+  <div class="sent" id="sent"></div>
+  <div class="row"><button class="btn" type="button" id="trackNow">Track Application Now</button><button class="btn ghost" type="button" id="copyId">Copy ID</button></div>
   <p class="sub" style="margin:14px 0">Keep this ID to track your application.</p>
   <button class="pill" type="button" data-close>Close</button>
 </dialog>
@@ -296,7 +313,7 @@ function show(n){
   $$(".steps span").forEach((s,i)=>s.classList.toggle("on", i<=n));
   $("#back").style.visibility = n ? "visible" : "hidden";
   $("#next").textContent = n === 2 ? "Submit 🚀" : "Next →";
-  if (n === 2) $("#review").innerHTML = [["IGN",form.ign.value],["Discord",form.discord.value],["Role",form.role.value],["Hours",form.hours.value]].map(([a,b])=>`<span class="pill">${a}: ${esc(b||"-")}</span>`).join("");
+  if (n === 2) $("#review").innerHTML = [["IGN",form.ign.value],["Email",form.email.value],["Discord",form.discord.value],["Role",form.role.value],["Hours",form.hours.value]].map(([a,b])=>`<span class="pill">${a}: ${esc(b||"-")}</span>`).join("");
 }
 try {
   const d = JSON.parse(store.get(DRAFT));
@@ -328,14 +345,17 @@ form.onsubmit = async e => {
   if (wait()) return void (msg.textContent = wait());
   const btn = $("#next"); btn.disabled = true; msg.textContent = "Sending…";
   try {
-    const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const r = await fetch(ENDPOINT+"/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
     if (!r.ok) throw new Error(r.status);
     const out = await r.json();
     store.set(KEY, Date.now()); store.set(KEY+"-id", out.id); store.del(DRAFT); form.reset(); form.role.dataset.shown = ""; pick(""); skin(""); show(0);
-    msg.textContent = wait(); $("#newId").textContent = out.id; $("#done").showModal(); party();
+    msg.textContent = wait(); $("#newId").textContent = out.id;
+    $("#sent").innerHTML = badge(out.emailSent,"Confirmation email sent","Email not sent")+badge(out.dmSent,"Discord DM sent","Discord DM not sent");
+    $("#done").showModal(); party();
   } catch { msg.textContent = "❌ Could not send. Wait a minute and try again, or open a ticket on our Discord."; }
   btn.disabled = false;
 };
+function badge(ok,yes,no){ return `<span class="pill">${ok?"✅ "+yes:"⚠️ "+no}</span>`; }
 function party(){
   for (let i=0;i<130;i++){
     const c = document.createElement("i"); c.className = "confetti";
@@ -343,6 +363,8 @@ function party(){
     $("#done").append(c); setTimeout(()=>c.remove(),4200);
   }
 }
+
+$("#trackNow").onclick = () => { $("#done").close(); $("#trackId").value = $("#newId").textContent; $("#track").showModal(); $("#trackForm").requestSubmit(); };
 
 /* tracking */
 $("#trackOpen").onclick = () => $("#track").showModal();
@@ -386,27 +408,30 @@ function render(){
   const f = $("#filter").value;
   $("#list").innerHTML = apps.filter(a=>!f||a.status===f).map(a=>`<details class="app" data-id="${esc(a.id)}">
     <summary><img src="https://mc-heads.net/avatar/${encodeURIComponent(a.ign||"MHF_Steve")}" alt=""><b>${esc(a.ign||"(old record)")}</b><span style="color:${ROLES[a.role]?.k}">${esc(a.role)}</span><small>${esc(a.id)}</small><span class="pill st">${esc(a.status)}</span></summary>
-    <dl>${(a.answers||[]).map(x=>`<div><dt>${esc(x.name)}</dt><dd>${esc(x.value)}</dd></div>`).join("") || "<div>No saved answers. Check the Discord message.</div>"}</dl>
+    <dl>${a.email?`<div><dt>Email</dt><dd>${esc(a.email)}</dd></div>`:""}${(a.answers||[]).map(x=>`<div><dt>${esc(x.name)}</dt><dd>${esc(x.value)}</dd></div>`).join("") || "<div>No saved answers. Check the Discord message.</div>"}</dl>
     <label>Note to applicant (optional)<textarea maxlength="500">${esc(a.note)}</textarea></label>
     <div class="row" style="justify-content:flex-start">
       <button type="button" class="pill" data-set="Under Review">👀 Under Review</button>
       <button type="button" class="pill" data-set="Accepted">✅ Accept</button>
       <button type="button" class="pill" data-set="Interview">💬 Invite to Interview</button>
       <button type="button" class="pill" data-set="Rejected">❌ Reject</button>
-    </div></details>`).join("");
+    </div><div class="sent" style="margin:12px 0 0;justify-content:flex-start"></div></details>`).join("");
   $("#more").hidden = apps.length >= total;
 }
 $("#list").onclick = async e => {
   const b = e.target.closest("[data-set]"); if (!b) return;
   const card = b.closest(".app"), app = apps.find(a=>a.id===card.dataset.id), note = card.querySelector("textarea").value;
-  b.disabled = true;
+  const all = [...card.querySelectorAll("[data-set]")];
+  all.forEach(x=>x.disabled = true);
   try {
-    await api("/admin/update",{id:app.id,status:b.dataset.set,note});
+    const res = await api("/admin/update",{id:app.id,status:b.dataset.set,note});
     app.status = b.dataset.set; app.note = note;
     card.querySelector(".st").textContent = app.status;
+    const told = ["Accepted","Interview","Rejected"].includes(app.status);
+    card.querySelector(".sent").innerHTML = told ? badge(res.emailSent,"Email sent","Email not sent")+badge(res.dmSent,"DM sent","DM not sent") : "";
     $("#adminMsg").textContent = `${app.id} → ${app.status} ✓`;
   } catch (err) { $("#adminMsg").textContent = err.message; }
-  b.disabled = false;
+  all.forEach(x=>x.disabled = false);
 };
 $("#login").onsubmit = e => { e.preventDefault(); key = $("#key").value.trim(); $("#key").value = ""; load(); };
 $("#filter").onchange = render;
@@ -431,10 +456,12 @@ fetch("https://api.mcsrvstat.us/3/mc.moonmc.lk").then(r=>r.json()).then(d=>{
 fetch(`https://discord.com/api/guilds/${DISCORD_GUILD}/widget.json`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   $("#dcDot").classList.add("up"); $("#dcText").textContent = `Discord · ${d.presence_count} online`;
 }).catch(()=>{});
+let spot;
 document.addEventListener("pointermove",e=>{
-  const b = e.target.closest?.(".box"); if (!b) return;
-  const r = b.getBoundingClientRect(); b.style.setProperty("--x",e.clientX-r.left+"px"); b.style.setProperty("--y",e.clientY-r.top+"px");
-});
+  const c = e.target.closest?.(".role,.member"); if (!c) return;
+  cancelAnimationFrame(spot);
+  spot = requestAnimationFrame(()=>{ const r = c.getBoundingClientRect(); c.style.setProperty("--x",e.clientX-r.left+"px"); c.style.setProperty("--y",e.clientY-r.top+"px"); });
+},{passive:true});
 const io = new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.05});
 $$(".reveal").forEach(el=>io.observe(el));
 
