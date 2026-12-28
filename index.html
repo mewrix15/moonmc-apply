@@ -159,18 +159,30 @@ details{transition:transform .3s,box-shadow .3s}details:hover{transform:translat
   <h1>Staff Portal</h1>
   <p>Join the crew that keeps MoonMC shining. Pick a role, show us your skills, and follow your application live.</p>
   <div class="need">We need a <b id="need">Developer</b></div>
-  <div class="row stats"><span class="pill">🧩 5 Open Roles</span><span class="pill">🎮 Cracked &amp; Premium</span><span class="pill">📡 Live Tracking</span></div>
+  <div class="row stats"><span class="pill">🧩 8 Open Roles</span><span class="pill">🎮 Cracked &amp; Premium</span><span class="pill">📡 Live Tracking</span></div>
   <div class="row"><a class="btn" href="#roles">Explore Roles</a><a class="btn ghost" href="#apply">Start Application</a></div>
 </header>
-<div class="marquee" aria-hidden="true"><div><span>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span><span>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span></div></div>
+<div class="marquee" aria-hidden="true"><div><span>🌙 TRIAL STAFF ✦ HELPER ✦ TICKET SUPPORT ✦ JR MOD ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 TRIAL STAFF ✦ HELPER ✦ TICKET SUPPORT ✦ JR MOD ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span><span>🌙 TRIAL STAFF ✦ HELPER ✦ TICKET SUPPORT ✦ JR MOD ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 TRIAL STAFF ✦ HELPER ✦ TICKET SUPPORT ✦ JR MOD ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </span></div></div>
 
 <section id="roles">
   <h2>Role Explorer</h2><p class="sub">Choose a role to see its perks and requirements</p>
   <div class="bento">
+    <article class="box role" style="--k:#ff5ad9"><span class="tag">OPEN</span><i>🌱</i><b>Trial Staff</b><small>Start your staff journey and learn the ropes</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Discord account</li><li>Willing to learn</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Trial Staff">Apply for this Role →</button></article>
     <article class="box role" style="--k:#fbbf24"><span class="tag">OPEN</span><i>🤝</i><b>Helper</b><small>Guide new players and answer tickets</small>
       <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
       <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Discord account</li><li>Patient and friendly</li><li>Active daily</li></ul>
       <button type="button" class="btn" data-role="Helper">Apply for this Role →</button></article>
+    <article class="box role" style="--k:#c0709a"><span class="tag">OPEN</span><i>🎫</i><b>Ticket Support</b><small>Solve player tickets on Discord</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Clear and polite</li><li>Knows the server rules</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Ticket Support">Apply for this Role →</button></article>
+    <article class="box role" style="--k:#00e693"><span class="tag">OPEN</span><i>🔰</i><b>Jr Mod</b><small>Help moderators keep the server safe</small>
+      <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
+      <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Knows the server rules</li><li>Stays calm with players</li><li>Active daily</li></ul>
+      <button type="button" class="btn" data-role="Jr Mod">Apply for this Role →</button></article>
     <article class="box role" style="--k:#3b82f6"><span class="tag hot">HIGH PRIORITY</span><i>🛡️</i><b>Moderator</b><small>Keep chat and gameplay fair</small>
       <h4>Perks</h4><ul><li>Custom in-game prefix</li><li>Staff commands</li><li>Beta access to Moon Client</li><li>Priority support</li></ul>
       <h4>Requirements</h4><ul><li>Age 13 or above</li><li>Knows the server rules</li><li>Can do screen-shares</li><li>Active daily</li></ul>
@@ -287,7 +299,10 @@ const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, se
 const COMMON = ["Custom in-game prefix","Staff commands","Beta access to Moon Client","Priority support"];
 const MOD_QS = [["කෙනෙක් chat එකේ වෙන server එකක IP spam කරමින් අනිත් අයට බනිනවා. ඔයා කරන්නේ මොකක්ද?"],["Screen-share / cheat detection ගැන ඔයාගේ දැනුම මොකක්ද?"],["Support ticket එකක් handle කරන්නේ කොහොමද?"]];
 const ROLES = {
+  "Trial Staff":{icon:"🌱",k:"#ff5ad9",q:MOD_QS},
   Helper:{icon:"🤝",k:"#fbbf24",tag:"OPEN",text:"Guide new players and answer tickets",req:["Age 13 or above","Discord account","Patient and friendly"],q:MOD_QS},
+  "Ticket Support":{icon:"🎫",k:"#c0709a",q:[["Player කෙනෙක් ticket එකක තරහෙන් කතා කරනවා නම් ඔයා handle කරන්නේ කොහොමද?"],["Store purchase එකක item ලැබුණේ නෑ කියලා ticket එකක් ආවොත් ඔයා මොකද කරන්නේ?"],["Ticket එකක් staff කෙනෙක්ට escalate කරන්නේ මොන වෙලාවටද?"]]},
+  "Jr Mod":{icon:"🔰",k:"#00e693",q:MOD_QS},
   Moderator:{icon:"🛡️",k:"#3b82f6",tag:"HIGH PRIORITY",text:"Keep chat and gameplay fair",req:["Age 13 or above","Knows the server rules","Can do screen-shares"],q:MOD_QS},
   Developer:{icon:"⚙️",k:"#a855f7",tag:"HIGH PRIORITY",text:"Proxy, plugins and performance",req:["Paper / Purpur knowledge","Velocity or BungeeCord","Plugin configuration"],q:[["Velocity / BungeeCord proxy එකකට Purpur/Paper backend server එකක් connect කරද්දී player-info-forwarding configure කරන්නේ කොහොමද?"],["Server එකේ TPS අඩු වුණොත් හේතුව හොයාගෙන fix කරන්න පාවිච්චි කරන tools/commands මොනවද?"],["LuckPerms, EssentialsX, LiteBans, AuthMe වලින් ඔයාට හොඳටම configure කරන්න පුළුවන් මොනවද?"]]},
   Builder:{icon:"🏰",k:"#22c55e",tag:"OPEN",text:"Spawns, maps and event arenas",req:["WorldEdit or similar tools","Portfolio link","Creative eye"],q:[["WorldEdit / Axiom / Arceon experience එක කොහොමද?"],["ඔයා කැමති build styles මොනවද? (Medieval, Fantasy, PvP Arenas…)"]]},

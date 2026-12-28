@@ -4,6 +4,9 @@ const SITE = "https://apply.moonmc.lk";
 const STATUSES = ["Pending Review", "Under Review", "Interview", "Accepted", "Rejected"];
 const MOD = ["IP spam + toxic player scenario", "Screen-share / cheat detection", "Ticket handling"];
 const ROLES = {
+  "Trial Staff": { color: 0xff5ad9, q: MOD },
+  "Ticket Support": { color: 0xc0709a, q: ["Handling an angry player", "Missing store purchase", "When to escalate"] },
+  "Jr Mod": { color: 0x00e693, q: MOD },
   Helper: { color: 0xfbbf24, q: MOD },
   Moderator: { color: 0x3b82f6, q: MOD },
   Developer: { color: 0xa855f7, q: ["Proxy player-info-forwarding setup", "Finding and fixing low TPS", "Plugins you configure best"] },
