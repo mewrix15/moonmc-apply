@@ -8,10 +8,10 @@
 <meta name="description" content="Apply to join the Moon MC Network staff team.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--a:#7dd3fc;--b:#a78bfa;--c:#f0abfc;--txt:#eef2ff;--mut:#a5b0d0}
+:root{--a:#7dd3fc;--bg:#070913;--b:#a78bfa;--c:#f0abfc;--txt:#eef2ff;--mut:#a5b0d0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Outfit,system-ui,sans-serif;color:var(--txt);background:#050714;min-height:100vh;overflow-x:hidden}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;overflow-x:hidden}
 #sky{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
 .blob{position:fixed;z-index:-2;width:45vmax;height:45vmax;border-radius:50%;filter:blur(100px);opacity:.28;animation:drift 16s ease-in-out infinite alternate}
 .blob.one{background:#4f46e5;top:-15vmax;left:-10vmax}
@@ -64,6 +64,28 @@ textarea{min-height:110px;resize:vertical}
 .reveal.show{opacity:1;transform:none}
 footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav{gap:10px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{cursor:pointer;font:600 13px Outfit,system-ui,sans-serif;color:var(--txt);background:#ffffff10;border:1px solid #ffffff24;border-radius:99px;padding:9px 14px;transition:.25s}
+.pill:hover{border-color:var(--a);box-shadow:0 0 20px #38bdf855}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:7px}
+.dot.up{background:#22c55e;box-shadow:0 0 10px #22c55e}.dot.down{background:#ef4444}
+.card{--k:#7dd3fc}
+.card:hover,.card.on{border-color:var(--k);box-shadow:0 15px 50px color-mix(in srgb,var(--k) 35%,transparent)}
+.card.on{background:color-mix(in srgb,var(--k) 18%,transparent)}
+.card em{display:inline-block;margin-top:14px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:99px;background:#22c55e22;color:#86efac}
+.card em.hot{background:#f9731622;color:#fdba74}
+.about{display:flex;gap:22px;align-items:center}
+.about .two{flex:1}
+.skin{width:130px;text-align:center;font-size:13px;color:var(--mut)}
+.skin img{height:210px;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 20px #000a)}
+@media(max-width:640px){.about{flex-direction:column}.about .two{width:100%}}
+dialog{margin:auto;width:min(420px,92%);color:var(--txt);background:#0d1126ee;border:1px solid #ffffff2a;border-radius:22px;padding:28px;text-align:center}
+dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
+dialog h3{margin-bottom:8px}dialog p{color:var(--mut);margin:10px 0}
+.code{font:800 26px ui-monospace,monospace;letter-spacing:2px;color:var(--a);margin:14px 0}
+#toast{position:fixed;bottom:24px;left:50%;translate:-50% 150px;background:#16a34a;padding:11px 22px;border-radius:99px;font-weight:600;transition:translate .35s;z-index:20}
+#toast.on{translate:-50% 0}
 </style>
 </head>
 <body>
@@ -72,8 +94,12 @@ footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
 
 <div class="wrap">
 <nav class="glass">
-  <div class="logo"><img src="logo.png" alt="">Moon MC Network</div>
-  <a class="btn" href="#apply">Apply Now</a>
+  <div class="logo"><img src="logo.png" alt="">MoonMC Network</div>
+  <div class="tools">
+    <button type="button" class="pill" id="server"><i class="dot" id="dot"></i><span id="online">Checking…</span> · mc.moonmc.lk 📋</button>
+    <button type="button" class="pill" id="trackOpen">🔎 Track Application</button>
+    <a class="btn" href="#apply">Apply Now</a>
+  </div>
 </nav>
 
 <header>
@@ -82,18 +108,18 @@ footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
   <p>Help us build the best Minecraft community under the moon. ✨</p>
   <div class="row">
     <a class="btn" href="#roles">Choose your role</a>
-    <button class="btn ghost" id="ip" type="button">📋 mc.moonmc.lk</button>
+    <button class="btn ghost" id="ip" type="button">📋 Copy server IP</button>
   </div>
 </header>
 
 <section id="roles" class="reveal">
   <h2>Open Positions</h2>
   <div class="roles">
-    <button type="button" class="card glass" data-role="Helper"><span>🤝</span><b>Helper</b><small>Guide new players and answer tickets</small></button>
-    <button type="button" class="card glass" data-role="Moderator"><span>🛡️</span><b>Moderator</b><small>Keep chat and gameplay fair</small></button>
-    <button type="button" class="card glass" data-role="Developer"><span>⚙️</span><b>Developer</b><small>Plugins, setup and configuration</small></button>
-    <button type="button" class="card glass" data-role="Builder"><span>🏰</span><b>Builder</b><small>Design spawns, maps and events</small></button>
-    <button type="button" class="card glass" data-role="Media"><span>🎬</span><b>Media</b><small>Videos, posts and promotions</small></button>
+    <button type="button" class="card glass" data-role="Helper" style="--k:#fbbf24"><span>🤝</span><b>Helper</b><small>Guide new players and answer tickets</small><br><em>OPEN</em></button>
+    <button type="button" class="card glass" data-role="Moderator" style="--k:#3b82f6"><span>🛡️</span><b>Moderator</b><small>Keep chat and gameplay fair</small><br><em class="hot">HIGH PRIORITY</em></button>
+    <button type="button" class="card glass" data-role="Developer" style="--k:#a855f7"><span>⚙️</span><b>Developer</b><small>Plugins, setup and configuration</small><br><em class="hot">HIGH PRIORITY</em></button>
+    <button type="button" class="card glass" data-role="Builder" style="--k:#22c55e"><span>🏰</span><b>Builder</b><small>Design spawns, maps and events</small><br><em>OPEN</em></button>
+    <button type="button" class="card glass" data-role="Media" style="--k:#ec4899"><span>🎬</span><b>Media</b><small>Videos, posts and promotions</small><br><em>OPEN</em></button>
   </div>
 </section>
 
@@ -105,11 +131,14 @@ footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
 
     <fieldset class="on">
       <legend>👤 About you</legend>
-      <div class="two">
-        <label>Minecraft username<input name="ign" required maxlength="32"></label>
-        <label>Discord username<input name="discord" required maxlength="40"></label>
-        <label>Age<input name="age" type="number" min="10" max="80" required></label>
-        <label>Time zone<input name="timezone" value="Asia/Colombo" required maxlength="40"></label>
+      <div class="about">
+        <div class="skin"><img id="skin" src="https://mc-heads.net/body/MHF_Steve/left" alt="Your Minecraft skin"><div id="skinName">Type your IGN</div></div>
+        <div class="two">
+          <label>Minecraft username<input name="ign" required maxlength="20" pattern="[A-Za-z0-9_.]{2,20}"></label>
+          <label>Discord username<input name="discord" required maxlength="40"></label>
+          <label>Age<input name="age" type="number" min="13" max="80" required></label>
+          <label>Time zone<input name="timezone" value="Asia/Colombo" required maxlength="40"></label>
+        </div>
       </div>
     </fieldset>
 
@@ -119,14 +148,14 @@ footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
         <label>Position<select name="role" required><option value="">Select…</option><option>Helper</option><option>Moderator</option><option>Developer</option><option>Builder</option><option>Media</option></select></label>
         <label>Hours per day<select name="hours" required><option value="">Select…</option><option>1-2</option><option>3-4</option><option>5+</option></select></label>
       </div>
-      <label>Your skills and past experience<textarea name="experience" required maxlength="900"></textarea></label>
-      <label>Proof / portfolio link (optional)<input name="proof" type="url" maxlength="200" placeholder="https://"></label>
+      <label>Your skills and past experience<textarea name="experience" required maxlength="700"></textarea></label>
+      <label><span id="proofLabel">Proof / portfolio link (optional)</span><input name="proof" type="url" maxlength="200" placeholder="https://"></label>
     </fieldset>
 
     <fieldset>
       <legend>💬 Final questions</legend>
-      <label>Why do you want to join Moon MC?<textarea name="why" required maxlength="900"></textarea></label>
-      <label>A player is breaking rules and insulting others. What do you do?<textarea name="scenario" required maxlength="900"></textarea></label>
+      <div id="roleQs"></div>
+      <label>Why do you want to join Moon MC?<textarea name="why" required maxlength="700"></textarea></label>
       <label class="check"><input type="checkbox" required> My answers are true and I will follow the server rules.</label>
     </fieldset>
 
@@ -138,6 +167,20 @@ footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
   </form>
 </section>
 </div>
+<dialog id="done">
+  <h3>🎉 Application sent!</h3><p>Status: Pending Review</p>
+  <div class="code" id="newId"></div>
+  <button type="button" class="btn" id="copyId">Copy Application ID</button>
+  <p>Keep this ID, then open a ticket on discord.moonmc.lk</p>
+  <button type="button" class="pill" data-close>Close</button>
+</dialog>
+<dialog id="track">
+  <h3>🔎 Track Application</h3>
+  <form id="trackForm"><label>Application ID<input id="trackId" placeholder="MOON-XXXXXX" maxlength="11" required></label><button class="btn">Check status</button></form>
+  <p id="trackOut" role="status"></p>
+  <button type="button" class="pill" data-close>Close</button>
+</dialog>
+<div id="toast" role="status">Copied! ✓</div>
 <footer>© Moon MC Network · mc.moonmc.lk</footer>
 
 <script>
@@ -158,28 +201,99 @@ function show(n){
 show(0);
 $("#back").onclick = () => show(step-1);
 
+const MOD_QS = [
+  ["කෙනෙක් chat එකේ වෙන server එකක IP spam කරමින් අනිත් අයට බනිනවා. ඔයා කරන්නේ මොකක්ද?"],
+  ["Screen-share / cheat detection ගැන ඔයාගේ දැනුම මොකක්ද?"],
+  ["Support ticket එකක් handle කරන්නේ කොහොමද?"]];
+const QS = {
+  Helper: MOD_QS, Moderator: MOD_QS,
+  Developer: [
+    ["Velocity / BungeeCord proxy එකකට Purpur/Paper backend server එකක් connect කරද්දී player-info-forwarding configure කරන්නේ කොහොමද?"],
+    ["Server එකේ TPS අඩු වුණොත් හේතුව හොයාගෙන fix කරන්න පාවිච්චි කරන tools/commands මොනවද?"],
+    ["LuckPerms, EssentialsX, LiteBans, AuthMe වලින් ඔයාට හොඳටම configure කරන්න පුළුවන් මොනවද?"]],
+  Builder: [
+    ["WorldEdit / Axiom / Arceon experience එක කොහොමද?"],
+    ["ඔයා කැමති build styles මොනවද? (Medieval, Fantasy, PvP Arenas…)"]],
+  Media: [
+    ["YouTube / TikTok channel link", "url"],
+    ["Video එකකට average views කීයද?", "text"],
+    ["MoonMC වෙනුවෙන් හදන්න පුළුවන් content ideas මොනවද?"]]
+};
+function questions(role){
+  $("#roleQs").innerHTML = (QS[role]||[]).map(([q,type],i)=>`<label>${q}${type
+    ? `<input name="q${i+1}" type="${type}" required maxlength="200">`
+    : `<textarea name="q${i+1}" required maxlength="700"></textarea>`}</label>`).join("");
+  form.proof.required = role === "Builder";
+  $("#proofLabel").textContent = role === "Builder" ? "Portfolio / screenshot link (required)" : "Proof / portfolio link (optional)";
+}
+
+const DAY = 864e5, KEY = "moonmc-applied";
+const store = { get(){ try{ return +localStorage.getItem(KEY) || 0 }catch{ return 0 } }, set(){ try{ localStorage.setItem(KEY, Date.now()) }catch{} } };
+function wait(){
+  const left = store.get() + DAY - Date.now();
+  return left > 0 ? `⏳ You already applied. Try again in ${Math.floor(left/36e5)}h ${Math.ceil(left%36e5/6e4)}m.` : "";
+}
+msg.textContent = wait();
+
 form.onsubmit = async e => {
   e.preventDefault();
+  if (wait()) return void (msg.textContent = wait());
   const bad = [...sets[step].querySelectorAll("input,select,textarea")].find(el => !el.checkValidity());
   if (bad) return bad.reportValidity();
   if (step < sets.length-1) return show(step+1);
+  const invalid = [...form.elements].find(el => !el.checkValidity() && el.closest("fieldset"));
+  if (invalid){ show(sets.indexOf(invalid.closest("fieldset"))); return invalid.reportValidity(); }
   const data = Object.fromEntries(new FormData(form));
   const btn = $("#next");
   btn.disabled = true; msg.textContent = "Sending…";
   try {
-    if (!ENDPOINT) throw new Error("not connected");
     const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
-    form.reset(); show(0); pick("");
-    msg.textContent = "✅ Application sent! Now open a ticket on our Discord (discord.moonmc.lk) and tell us your Minecraft username.";
+    const out = await r.json();
+    store.set(); form.reset(); show(0); pick(""); skin("");
+    msg.textContent = wait();
+    $("#newId").textContent = out.id; $("#done").showModal();
   } catch {
-    msg.textContent = "❌ Could not send your application. Please open a ticket on our Discord.";
+    msg.textContent = "❌ Could not send your application. Wait a minute and try again, or open a ticket on our Discord.";
   }
   btn.disabled = false;
 };
 
+let timer;
+function skin(name){
+  const ok = /^[A-Za-z0-9_.]{2,20}$/.test(name);
+  $("#skin").src = `https://mc-heads.net/body/${ok ? encodeURIComponent(name) : "MHF_Steve"}/left`;
+  $("#skinName").textContent = ok ? name : "Type your IGN";
+}
+$("#skin").onerror = e => { e.target.onerror = null; e.target.src = "https://mc-heads.net/body/MHF_Steve/left"; };
+form.ign.oninput = () => { clearTimeout(timer); timer = setTimeout(()=>skin(form.ign.value.trim()), 500); };
+
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); }catch{ return; }
+  $("#toast").classList.add("on"); setTimeout(()=>$("#toast").classList.remove("on"), 1500);
+}
+$("#ip").onclick = $("#server").onclick = () => copy("mc.moonmc.lk");
+$("#copyId").onclick = () => copy($("#newId").textContent);
+$("#trackOpen").onclick = () => $("#track").showModal();
+$$("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("#trackForm").onsubmit = async e => {
+  e.preventDefault();
+  const out = $("#trackOut"); out.textContent = "Checking…";
+  try {
+    const r = await fetch(ENDPOINT + "?id=" + encodeURIComponent($("#trackId").value.trim().toUpperCase()));
+    const d = await r.json();
+    out.textContent = r.ok ? `${d.role}: ${d.status} (sent ${new Date(d.created).toLocaleDateString()})` : "No application found with that ID.";
+  } catch { out.textContent = "Could not check right now. Try again."; }
+};
+
+fetch("https://api.mcsrvstat.us/3/mc.moonmc.lk").then(r=>r.json()).then(d=>{
+  $("#dot").classList.add(d.online ? "up" : "down");
+  $("#online").textContent = d.online ? `${d.players?.online ?? 0} online` : "Offline";
+}).catch(()=>$("#online").textContent = "Server");
+
 function pick(role){
   form.role.value = role;
+  questions(role);
   $$(".card").forEach(c=>c.classList.toggle("on", c.dataset.role===role));
 }
 $$(".card").forEach(c=>{
@@ -198,12 +312,6 @@ $$(".card,.form").forEach(el=>el.addEventListener("pointermove",e=>{
   el.style.setProperty("--y",e.clientY-r.top+"px");
 }));
 addEventListener("pointermove",e=>{$("#glow").style.left=e.clientX+"px";$("#glow").style.top=e.clientY+"px"});
-
-$("#ip").onclick = async e => {
-  const b=e.currentTarget;
-  try{ await navigator.clipboard.writeText("mc.moonmc.lk"); b.textContent="✅ Copied!"; }catch{}
-  setTimeout(()=>b.textContent="📋 mc.moonmc.lk",1500);
-};
 
 const io = new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.08});
 $$(".reveal").forEach(el=>io.observe(el));
