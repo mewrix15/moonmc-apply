@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff Application | Moon MC Network</title>
+<meta name="description" content="Apply to join the Moon MC Network staff team.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#7dd3fc;--b:#a78bfa;--c:#f0abfc;--txt:#eef2ff;--mut:#a5b0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--txt);background:#050714;min-height:100vh;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+.blob{position:fixed;z-index:-2;width:45vmax;height:45vmax;border-radius:50%;filter:blur(100px);opacity:.28;animation:drift 16s ease-in-out infinite alternate}
+.blob.one{background:#4f46e5;top:-15vmax;left:-10vmax}
+.blob.two{background:#0891b2;bottom:-18vmax;right:-10vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2)}}
+#glow{position:fixed;width:420px;height:420px;margin:-210px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,#7dd3fc22,transparent 65%);left:-500px;top:-500px}
+.glass{position:relative;background:linear-gradient(135deg,#ffffff14,#ffffff05);border:1px solid #ffffff1f;border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px #0007,inset 0 1px #ffffff22}
+.wrap{width:min(1050px,92%);margin:auto}
+nav{position:sticky;top:14px;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;margin-top:14px;border-radius:99px}
+.logo{font-weight:800;letter-spacing:.5px}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 15px Outfit,system-ui,sans-serif;color:#080a1a;padding:12px 26px;border-radius:99px;text-decoration:none;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:300%;animation:flow 6s linear infinite;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 35px #a78bfa77}
+.btn.ghost{background:#ffffff12;color:var(--txt);border:1px solid #ffffff2a;animation:none}
+@keyframes flow{to{background-position:300%}}
+header{text-align:center;padding:80px 0 60px}
+.moon{width:140px;height:140px;margin:0 auto 30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#c7d2fe 50%,#6366f1);box-shadow:0 0 50px #818cf8aa,0 0 130px #6366f166;position:relative;animation:float 6s ease-in-out infinite}
+.moon i{position:absolute;border-radius:50%;background:#6366f133}
+.moon i:nth-child(1){width:30px;height:30px;top:30px;left:75px}
+.moon i:nth-child(2){width:18px;height:18px;top:80px;left:35px}
+.moon i:nth-child(3){width:24px;height:24px;top:90px;left:85px}
+@keyframes float{50%{transform:translateY(-16px)}}
+h1{font-size:clamp(42px,8vw,82px);font-weight:800;line-height:1.05;background:linear-gradient(90deg,#fff,var(--a),var(--b),var(--c),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+header p{color:var(--mut);font-size:18px;margin:18px auto 30px;max-width:520px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+h2{text-align:center;font-size:32px;margin:50px 0 26px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.card{padding:28px 20px;text-align:center;cursor:pointer;transition:transform .15s,border-color .3s,box-shadow .3s;overflow:hidden;color:var(--txt);font-family:inherit}
+.card::after,.form::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(300px circle at var(--x,-300px) var(--y,-300px),#ffffff18,transparent 60%)}
+.card:hover,.card.on{border-color:var(--a);box-shadow:0 15px 50px #38bdf833}
+.card.on{background:linear-gradient(135deg,#7dd3fc30,#a78bfa20)}
+.card b{display:block;font-size:19px;margin:10px 0 6px}
+.card span{font-size:40px;display:block}
+.card small{color:var(--mut);font-size:14px}
+.form{padding:clamp(22px,5vw,44px);margin-bottom:60px}
+.bar{height:6px;background:#ffffff14;border-radius:9px;margin-bottom:28px;overflow:hidden}
+.bar div{height:100%;width:33%;background:linear-gradient(90deg,var(--a),var(--c));transition:width .5s}
+fieldset{border:0;display:none;position:relative;z-index:1}
+fieldset.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateX(30px)}}
+legend{font-size:22px;font-weight:600;margin-bottom:20px}
+label{display:block;margin-bottom:16px;font-size:14px;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:7px;padding:13px 15px;font:16px Outfit,system-ui,sans-serif;color:var(--txt);background:#0b102a99;border:1px solid #ffffff20;border-radius:14px;outline:0;transition:.25s}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px #7dd3fc22}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:auto;margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+#msg{margin-top:18px;text-align:center;position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="blob one"></div><div class="blob two"></div><div id="glow"></div>
+
+<div class="wrap">
+<nav class="glass">
+  <div class="logo">🌙 Moon MC Network</div>
+  <a class="btn" href="#apply">Apply Now</a>
+</nav>
+
+<header>
+  <div class="moon"><i></i><i></i><i></i></div>
+  <h1>Join Our Staff Team</h1>
+  <p>Help us build the best Minecraft community under the moon. ✨</p>
+  <div class="row">
+    <a class="btn" href="#roles">Choose your role</a>
+    <button class="btn ghost" id="ip" type="button">📋 mc.moonmc.lk</button>
+  </div>
+</header>
+
+<section id="roles" class="reveal">
+  <h2>Open Positions</h2>
+  <div class="roles">
+    <button type="button" class="card glass" data-role="Helper"><span>🤝</span><b>Helper</b><small>Guide new players and answer tickets</small></button>
+    <button type="button" class="card glass" data-role="Moderator"><span>🛡️</span><b>Moderator</b><small>Keep chat and gameplay fair</small></button>
+    <button type="button" class="card glass" data-role="Developer"><span>⚙️</span><b>Developer</b><small>Plugins, setup and configuration</small></button>
+    <button type="button" class="card glass" data-role="Builder"><span>🏰</span><b>Builder</b><small>Design spawns, maps and events</small></button>
+    <button type="button" class="card glass" data-role="Media"><span>🎬</span><b>Media</b><small>Videos, posts and promotions</small></button>
+  </div>
+</section>
+
+<section id="apply" class="reveal">
+  <h2>Application Form</h2>
+  <form class="form glass" id="form" novalidate>
+    <div class="bar"><div id="prog"></div></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
+
+    <fieldset class="on">
+      <legend>👤 About you</legend>
+      <div class="two">
+        <label>Minecraft username<input name="ign" required maxlength="32"></label>
+        <label>Discord username<input name="discord" required maxlength="40"></label>
+        <label>Age<input name="age" type="number" min="10" max="80" required></label>
+        <label>Time zone<input name="timezone" value="Asia/Colombo" required maxlength="40"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>💼 Role & experience</legend>
+      <div class="two">
+        <label>Position<select name="role" required><option value="">Select…</option><option>Helper</option><option>Moderator</option><option>Developer</option><option>Builder</option><option>Media</option></select></label>
+        <label>Hours per day<select name="hours" required><option value="">Select…</option><option>1-2</option><option>3-4</option><option>5+</option></select></label>
+      </div>
+      <label>Your skills and past experience<textarea name="experience" required maxlength="900"></textarea></label>
+      <label>Proof / portfolio link (optional)<input name="proof" type="url" maxlength="200" placeholder="https://"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>💬 Final questions</legend>
+      <label>Why do you want to join Moon MC?<textarea name="why" required maxlength="900"></textarea></label>
+      <label>A player is breaking rules and insulting others. What do you do?<textarea name="scenario" required maxlength="900"></textarea></label>
+      <label class="check"><input type="checkbox" required> My answers are true and I will follow the server rules.</label>
+    </fieldset>
+
+    <div class="nav">
+      <button type="button" class="btn ghost" id="back">← Back</button>
+      <button type="submit" class="btn" id="next">Next →</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </form>
+</section>
+</div>
+<footer>© Moon MC Network · mc.moonmc.lk</footer>
+
+<script>
+// Cloudflare Worker that forwards applications to Discord
+const ENDPOINT = "https://moonmc-apply.moonmcnetwork895.workers.dev";
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $("#form"), sets = $$("fieldset"), msg = $("#msg");
+let step = 0;
+
+function show(n){
+  step = n;
+  sets.forEach((f,i)=>f.classList.toggle("on", i===n));
+  $("#prog").style.width = (n+1)/sets.length*100 + "%";
+  $("#back").style.visibility = n ? "visible" : "hidden";
+  $("#next").textContent = n === sets.length-1 ? "Submit 🚀" : "Next →";
+}
+show(0);
+$("#back").onclick = () => show(step-1);
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const bad = [...sets[step].querySelectorAll("input,select,textarea")].find(el => !el.checkValidity());
+  if (bad) return bad.reportValidity();
+  if (step < sets.length-1) return show(step+1);
+  const data = Object.fromEntries(new FormData(form));
+  const btn = $("#next");
+  btn.disabled = true; msg.textContent = "Sending…";
+  try {
+    if (!ENDPOINT) throw new Error("not connected");
+    const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); show(0); pick("");
+    msg.textContent = "✅ Application sent! Now open a ticket on our Discord (discord.moonmc.lk) and tell us your Minecraft username.";
+  } catch {
+    msg.textContent = "❌ Could not send your application. Please open a ticket on our Discord.";
+  }
+  btn.disabled = false;
+};
+
+function pick(role){
+  form.role.value = role;
+  $$(".card").forEach(c=>c.classList.toggle("on", c.dataset.role===role));
+}
+$$(".card").forEach(c=>{
+  c.onclick = () => { pick(c.dataset.role); $("#apply").scrollIntoView(); };
+  c.addEventListener("pointermove", e=>{
+    const r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    c.style.transform=`perspective(700px) rotateX(${(.5-y/r.height)*14}deg) rotateY(${(x/r.width-.5)*14}deg) translateY(-6px)`;
+  });
+  c.addEventListener("pointerleave", ()=>c.style.transform="");
+});
+form.role.onchange = () => pick(form.role.value);
+
+$$(".card,.form").forEach(el=>el.addEventListener("pointermove",e=>{
+  const r=el.getBoundingClientRect();
+  el.style.setProperty("--x",e.clientX-r.left+"px");
+  el.style.setProperty("--y",e.clientY-r.top+"px");
+}));
+addEventListener("pointermove",e=>{$("#glow").style.left=e.clientX+"px";$("#glow").style.top=e.clientY+"px"});
+
+$("#ip").onclick = async e => {
+  const b=e.currentTarget;
+  try{ await navigator.clipboard.writeText("mc.moonmc.lk"); b.textContent="✅ Copied!"; }catch{}
+  setTimeout(()=>b.textContent="📋 mc.moonmc.lk",1500);
+};
+
+const io = new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.08});
+$$(".reveal").forEach(el=>io.observe(el));
+
+// stars + falling snow
+const cv=$("#sky"), g=cv.getContext("2d");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,dots=[];
+function size(){
+  W=cv.width=innerWidth; H=cv.height=innerHeight;
+  dots=Array.from({length:Math.min(170,W/7)},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,v:i%3?0:Math.random()*.5+.2,p:Math.random()*6}));
+}
+addEventListener("resize",size); size();
+(function draw(t=0){
+  g.clearRect(0,0,W,H); g.fillStyle="#fff";
+  for(const d of dots){
+    if(d.v){d.y=(d.y+d.v)%H; d.x+=Math.sin(t/900+d.p)*.25}
+    g.globalAlpha=.35+.55*Math.abs(Math.sin(t/1200+d.p));
+    g.beginPath(); g.arc(d.x,d.y,d.r,0,7); g.fill();
+  }
+  if(!calm) requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
