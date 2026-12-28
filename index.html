@@ -3,490 +3,414 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff Portal | MoonMC Network</title>
+<meta name="description" content="Apply to join the MoonMC Network staff team.">
 <link rel="icon" href="logo.png">
-<title>Staff Application | Moon MC Network</title>
-<meta name="description" content="Apply to join the Moon MC Network staff team.">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--a:#7dd3fc;--bg:#070913;--b:#a78bfa;--c:#f0abfc;--txt:#eef2ff;--mut:#a5b0d0}
+:root{--bg:#05070f;--a:#67e8f9;--b:#818cf8;--c:#e879f9;--txt:#eef2ff;--mut:#97a3c6;--line:#ffffff17}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Outfit,system-ui,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;overflow-x:hidden}
-#sky{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
-.blob{position:fixed;z-index:-2;width:45vmax;height:45vmax;border-radius:50%;filter:blur(100px);opacity:.28;animation:drift 16s ease-in-out infinite alternate}
-.blob.one{background:#4f46e5;top:-15vmax;left:-10vmax}
-.blob.two{background:#0891b2;bottom:-18vmax;right:-10vmax;animation-delay:-8s}
-@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2)}}
-#glow{position:fixed;width:420px;height:420px;margin:-210px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,#7dd3fc22,transparent 65%);left:-500px;top:-500px}
-.glass{position:relative;background:linear-gradient(135deg,#ffffff14,#ffffff05);border:1px solid #ffffff1f;border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px #0007,inset 0 1px #ffffff22}
-.wrap{width:min(1050px,92%);margin:auto}
-nav{position:sticky;top:14px;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;margin-top:14px;border-radius:99px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
-.logo img{width:40px;height:40px}
-.hero-logo{width:min(320px,80%);margin:0 auto 12px;display:block;filter:drop-shadow(0 0 35px #818cf899);animation:float 6s ease-in-out infinite;transition:scale .35s}
-.hero-logo:hover{scale:1.08}
-.btn{display:inline-block;border:0;cursor:pointer;font:600 15px Outfit,system-ui,sans-serif;color:#080a1a;padding:12px 26px;border-radius:99px;text-decoration:none;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:300%;animation:flow 6s linear infinite;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 35px #a78bfa77}
-.btn.ghost{background:#ffffff12;color:var(--txt);border:1px solid #ffffff2a;animation:none}
+html,body{overflow-x:clip}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.aurora{position:fixed;inset:-25vmax;z-index:-3;filter:blur(90px);opacity:.38;background:radial-gradient(35% 30% at 20% 30%,#4338ca,transparent),radial-gradient(30% 35% at 80% 25%,#a21caf,transparent),radial-gradient(40% 30% at 60% 80%,#0e7490,transparent);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{50%{transform:rotate(9deg) scale(1.12)}to{transform:rotate(-7deg) translate(4vw,-3vh)}}
+#sky{position:fixed;inset:0;z-index:-2}
+.wrap{width:min(1160px,92%);margin:auto}
+a{color:inherit}
+nav{position:sticky;top:12px;z-index:20;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:22px;background:#0a0d1ccc;border:1px solid var(--line);backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}.logo img{width:40px;height:40px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font:600 13px Outfit,system-ui,sans-serif;color:var(--txt);text-decoration:none;cursor:pointer;background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:9px 14px;transition:.25s}
+.pill:hover{border-color:var(--a);box-shadow:0 0 22px #22d3ee55;transform:translateY(-1px)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748b;margin-right:7px}.dot.up{background:#22c55e;box-shadow:0 0 10px #22c55e}
+.btn{display:inline-block;font:800 15px Outfit,system-ui,sans-serif;cursor:pointer;border:0;text-decoration:none;color:#060818;padding:13px 26px;border-radius:14px;background:linear-gradient(100deg,var(--a),var(--b),var(--c),var(--a));background-size:300%;animation:flow 6s linear infinite;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px #818cf877}.btn:disabled{opacity:.5}
+.btn.ghost{background:#ffffff0d;color:var(--txt);border:1px solid var(--line);animation:none}
 @keyframes flow{to{background-position:300%}}
-header{text-align:center;padding:40px 0 60px}
-@keyframes float{50%{transform:translateY(-16px)}}
-h1{font-size:clamp(42px,8vw,82px);font-weight:800;line-height:1.05;background:linear-gradient(90deg,#fff,var(--a),var(--b),var(--c),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
-header p{color:var(--mut);font-size:18px;margin:18px auto 30px;max-width:520px}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-h2{text-align:center;font-size:32px;margin:50px 0 26px}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.card{padding:28px 20px;text-align:center;cursor:pointer;transition:transform .15s,border-color .3s,box-shadow .3s;overflow:hidden;color:var(--txt);font-family:inherit}
-.card::after,.form::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(300px circle at var(--x,-300px) var(--y,-300px),#ffffff18,transparent 60%)}
-.card:hover,.card.on{border-color:var(--a);box-shadow:0 15px 50px #38bdf833}
-.card.on{background:linear-gradient(135deg,#7dd3fc30,#a78bfa20)}
-.card b{display:block;font-size:19px;margin:10px 0 6px}
-.card span{font-size:40px;display:block}
-.card small{color:var(--mut);font-size:14px}
-.form{padding:clamp(22px,5vw,44px);margin-bottom:60px}
-.bar{height:6px;background:#ffffff14;border-radius:9px;margin-bottom:28px;overflow:hidden}
-.bar div{height:100%;width:33%;background:linear-gradient(90deg,var(--a),var(--c));transition:width .5s}
-fieldset{border:0;display:none;position:relative;z-index:1}
-fieldset.on{display:block;animation:in .5s}
-@keyframes in{from{opacity:0;transform:translateX(30px)}}
-legend{font-size:22px;font-weight:600;margin-bottom:20px}
-label{display:block;margin-bottom:16px;font-size:14px;color:var(--mut)}
-input,select,textarea{width:100%;margin-top:7px;padding:13px 15px;font:16px Outfit,system-ui,sans-serif;color:var(--txt);background:#0b102a99;border:1px solid #ffffff20;border-radius:14px;outline:0;transition:.25s}
-input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px #7dd3fc22}
-textarea{min-height:110px;resize:vertical}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px}
-.check{display:flex;gap:10px;align-items:center}
-.check input{width:auto;margin:0}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+header{position:relative;text-align:center;padding:90px 0 70px}
+.moon{position:absolute;left:50%;top:10px;width:min(520px,90vw);aspect-ratio:1;translate:-50% 0;border-radius:50%;z-index:-1;box-shadow:inset 46px -26px 0 -6px #c7d2fe,inset 70px -40px 60px -6px #818cf8;rotate:-12deg;opacity:.32;filter:drop-shadow(0 0 45px #818cf8);animation:bob 8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(18px)}}
+header img{width:min(250px,60%);filter:drop-shadow(0 0 34px #818cf8aa);animation:bob 6s ease-in-out infinite}
+h1{font-size:clamp(44px,8vw,96px);font-weight:900;letter-spacing:-3px;line-height:1;background:linear-gradient(100deg,#fff,var(--a),var(--b),var(--c),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+header p{color:var(--mut);font-size:19px;max-width:560px;margin:18px auto 30px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:900;text-align:center;letter-spacing:-1px}
+.sub{text-align:center;color:var(--mut);margin:6px 0 34px}
+section{padding-top:90px}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.box{--k:var(--b);position:relative;border:1px solid transparent;border-radius:24px;background:linear-gradient(#0b0f20e6,#0b0f20e6) padding-box,linear-gradient(var(--line),var(--line)) border-box}
+.box:hover{background:radial-gradient(320px circle at var(--x,50%) var(--y,0),color-mix(in srgb,var(--k) 20%,#0b0f20),#0b0f20ee) padding-box,conic-gradient(from var(--ang),var(--line),var(--k),var(--line) 35%,var(--line) 60%,var(--a),var(--line)) border-box;animation:ang 4s linear infinite}
+@keyframes ang{to{--ang:360deg}}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.role{grid-column:span 2;padding:26px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .25s}
+.role:nth-child(-n+2){grid-column:span 3}
+.role:hover{transform:translateY(-6px)}
+.role.on{background:linear-gradient(color-mix(in srgb,var(--k) 20%,#0b0f20),#0b0f20) padding-box,linear-gradient(var(--k),var(--k)) border-box;box-shadow:0 0 40px color-mix(in srgb,var(--k) 35%,transparent)}
+.role i{font-style:normal;font-size:40px;display:block;filter:drop-shadow(0 0 16px var(--k))}
+.role b{display:block;font-size:24px;margin-top:8px}.role small{color:var(--mut);font-size:14px}
+.tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:99px;background:#22c55e22;color:#86efac}.tag.hot{background:#f9731626;color:#fdba74}
+#explorer{margin-top:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr auto;gap:24px;align-items:end;border-color:var(--k)}
+#explorer h3{color:var(--k);margin-bottom:8px}#explorer ul{list-style:none;align-self:start}#explorer li{padding:4px 0;color:var(--mut)}#explorer li::before{content:"✦ ";color:var(--k)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.member{padding:28px;text-align:center}.member img{height:150px;filter:drop-shadow(0 12px 18px #000a);transition:transform .3s}.member:hover img{transform:scale(1.1) translateY(-5px)}
+.member b{display:block;font-size:21px}.member small{color:var(--a)}
+.form{padding:clamp(20px,4vw,42px);max-width:920px;margin:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.steps span{font-size:13px;color:var(--mut);border-top:4px solid #ffffff14;padding-top:8px;transition:.4s}
+.steps span.on{color:#fff;border-color:var(--a);box-shadow:0 -6px 16px -8px var(--a)}
+fieldset{border:0;display:none;min-width:0}fieldset.on{display:block;animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateX(34px)}}
+legend{font-size:23px;font-weight:800;margin-bottom:20px}
+label{display:block;margin-bottom:16px;color:var(--mut);font-size:14px}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:#070a17;color:var(--txt);font:16px Outfit,system-ui,sans-serif;outline:0;transition:.25s}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4px #22d3ee22}
+textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.id{display:grid;grid-template-columns:220px 1fr;gap:24px}
+.holo{position:relative;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;border-radius:20px;border:1px solid #22d3ee44;background:repeating-linear-gradient(#22d3ee0d 0 2px,transparent 2px 7px),radial-gradient(ellipse at 50% 100%,#22d3ee33,transparent 70%)}
+.holo img{height:230px;max-width:90%;object-fit:contain;filter:drop-shadow(0 0 16px #22d3ee99);animation:bob 5s ease-in-out infinite}
+.holo div{width:130px;height:16px;border-radius:50%;border:2px solid var(--a);box-shadow:0 0 22px var(--a),inset 0 0 12px var(--a)}
+.check{display:flex;gap:10px;align-items:center}.check input{width:auto;margin:0}
+#review{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
 .hp{position:absolute;left:-9999px}
-#msg{margin-top:18px;text-align:center;position:relative;z-index:1}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
-.reveal.show{opacity:1;transform:none}
-footer{text-align:center;color:var(--mut);padding:30px;font-size:14px}
+#msg{text-align:center;margin-top:16px}
+details{padding:18px 22px;max-width:780px;margin:0 auto 12px}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:10px}
+footer{display:flex;justify-content:center;align-items:center;gap:14px;padding:60px 20px 30px;color:var(--mut);font-size:14px}
+dialog{margin:auto;width:min(520px,94%);max-height:92vh;color:var(--txt);background:#0a0e1f;border:1px solid #818cf855;border-radius:24px;padding:28px;box-shadow:0 30px 90px #000c}
+dialog::backdrop{background:#02030acc;backdrop-filter:blur(7px)}
+#admin{width:min(980px,96%)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.center{text-align:center}.code{font:800 30px ui-monospace,monospace;color:var(--a);letter-spacing:3px;margin:16px 0}
+.line{list-style:none;margin:18px 0}.line li{position:relative;padding:0 0 22px 34px;color:var(--mut)}
+.line li::before{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid #475569}
+.line li::after{content:"";position:absolute;left:11px;top:23px;bottom:2px;width:2px;background:#1e293b}.line li:last-child::after{display:none}
+.line li.done{color:#fff}.line li.done::before{background:var(--k,#22c55e);border-color:var(--k,#22c55e);box-shadow:0 0 14px var(--k,#22c55e)}
+.note{padding:12px 15px;border-left:3px solid var(--a);background:#ffffff0a;border-radius:8px;white-space:pre-wrap}
+.app{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.app summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.app summary img{width:40px;height:40px;border-radius:8px}
+.app .st{margin-left:auto}
+.app dl{margin:14px 0;display:grid;gap:10px}.app dt{font-size:12px;color:var(--a)}.app dd{white-space:pre-wrap;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 160px;background:#16a34a;padding:11px 22px;border-radius:99px;font-weight:600;transition:translate .35s;z-index:99}#toast.on{translate:-50% 0}
+.confetti{position:fixed;top:-14px;width:9px;height:14px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+.reveal{opacity:0;transform:translateY(46px);transition:.8s}.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){.role,.role:nth-child(-n+2){grid-column:span 6}#explorer,.team,.two,.id{grid-template-columns:1fr}nav{position:static;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-nav{gap:10px;flex-wrap:wrap}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{cursor:pointer;font:600 13px Outfit,system-ui,sans-serif;color:var(--txt);background:#ffffff10;border:1px solid #ffffff24;border-radius:99px;padding:9px 14px;transition:.25s}
-.pill:hover{border-color:var(--a);box-shadow:0 0 20px #38bdf855}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:7px}
-.dot.up{background:#22c55e;box-shadow:0 0 10px #22c55e}.dot.down{background:#ef4444}
-.card{--k:#7dd3fc}
-.card:hover,.card.on{border-color:var(--k);box-shadow:0 15px 50px color-mix(in srgb,var(--k) 35%,transparent)}
-.card.on{background:color-mix(in srgb,var(--k) 18%,transparent)}
-.card em{display:inline-block;margin-top:14px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:99px;background:#22c55e22;color:#86efac}
-.card em.hot{background:#f9731622;color:#fdba74}
-.about{display:flex;gap:22px;align-items:center}
-.about .two{flex:1}
-.skin{width:130px;text-align:center;font-size:13px;color:var(--mut)}
-.skin img{height:210px;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 20px #000a)}
-@media(max-width:640px){.about{flex-direction:column}.about .two{width:100%}}
-dialog{margin:auto;width:min(420px,92%);color:var(--txt);background:#0d1126ee;border:1px solid #ffffff2a;border-radius:22px;padding:28px;text-align:center}
-dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
-dialog h3{margin-bottom:8px}dialog p{color:var(--mut);margin:10px 0}
-.code{font:800 26px ui-monospace,monospace;letter-spacing:2px;color:var(--a);margin:14px 0}
-#toast{position:fixed;bottom:24px;left:50%;translate:-50% 150px;background:#16a34a;padding:11px 22px;border-radius:99px;font-weight:600;transition:translate .35s;z-index:20}
-#toast.on{translate:-50% 0}
-
-/* ===== v3 ===== */
-html,body{overflow-x:clip}
-#loader{position:fixed;inset:0;z-index:100;background:#070913;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .5s,visibility .5s;animation:bye 0s 4s forwards}
-@keyframes bye{to{opacity:0;visibility:hidden}}
-#loader.off{opacity:0;visibility:hidden}
-#loader img{width:150px;animation:float 1.8s ease-in-out infinite}
-#loader i{width:200px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b),var(--c)) 0/0 100% no-repeat #ffffff14;animation:load .9s forwards}
-@keyframes load{to{background-size:100% 100%}}
-#scroll{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,#fbbf24,#ec4899,#a855f7,#3b82f6);box-shadow:0 0 14px #a855f7}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(#a5b4fc12 1px,transparent 1px),linear-gradient(90deg,#a5b4fc12 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(transparent 30%,#000);transform:perspective(500px) rotateX(35deg) scale(1.6);transform-origin:bottom}
-.shoot{position:fixed;z-index:-1;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:35deg;animation:shoot 7s linear infinite;opacity:0;pointer-events:none}
-@keyframes shoot{0%{translate:0 0;opacity:0}3%{opacity:1}14%,100%{translate:520px 364px;opacity:0}}
-.wrap{width:min(1180px,92%)}
-header.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;text-align:left;padding:60px 0 40px;min-height:calc(100vh - 100px)}
-.hero h1{font-size:clamp(44px,6.6vw,88px);letter-spacing:-2px}
-.hero p{margin:20px 0;font-size:19px}
-.hero .row{justify-content:flex-start}
-.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;border:1px solid #22c55e55;background:#22c55e14;color:#86efac;font-weight:600;font-size:13px;letter-spacing:1px;margin-bottom:22px}
-.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #22c55eaa}100%{box-shadow:0 0 0 12px #22c55e00}}
-.type{font-size:24px;font-weight:600;min-height:34px;margin-top:14px}
-.type b{color:var(--a);border-right:3px solid var(--a);padding-right:3px}
-.stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.stats div{padding:14px 22px;border-radius:18px;min-width:120px}
-.stats strong{display:block;font-size:30px;font-weight:800;color:#fff}
-.stats span{color:var(--mut);font-size:13px}
-.stage{position:relative;aspect-ratio:1;display:grid;place-items:center;transition:transform .2s ease-out}
-.stage .hero-logo{width:78%;margin:0;position:relative;z-index:2}
-.orbit{position:absolute;inset:4%;border-radius:50%;border:1px dashed #a5b4fc44;animation:spin 30s linear infinite}
-.orbit.o2{inset:17%;border-style:solid;border-color:#a855f733;animation-duration:18s;animation-direction:reverse}
-.orbit::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:0 0 20px var(--c)}
-@keyframes spin{to{rotate:360deg}}
-.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:cube 11s linear infinite;z-index:3}
-.cube i{position:absolute;inset:0;background:var(--f);border:2px solid #0004;transform:rotateY(var(--r)) translateZ(calc(var(--s)/2))}
-.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:#4ade80}
-.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-@keyframes cube{from{transform:rotateX(-22deg) rotateY(0) translateY(0)}50%{transform:rotateX(-22deg) rotateY(180deg) translateY(-22px)}to{transform:rotateX(-22deg) rotateY(360deg) translateY(0)}}
-.marquee{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);rotate:-1.5deg;background:linear-gradient(90deg,#4f46e5,#a855f7,#ec4899);padding:14px 0;font-weight:800;letter-spacing:3px;white-space:nowrap;box-shadow:0 10px 50px #a855f755}
-.marquee div{display:inline-block;animation:run 25s linear infinite}
-@keyframes run{to{translate:-50% 0}}
-h2{font-size:clamp(32px,5vw,50px);font-weight:800;margin:100px 0 10px;letter-spacing:-1px}
-.sub{text-align:center;color:var(--mut);margin-bottom:34px}
-.roles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.card{padding:32px 20px 24px;isolation:isolate;border:1px solid transparent;background:linear-gradient(#0d1126e8,#0d1126e8) padding-box,linear-gradient(160deg,var(--k),#ffffff14 40%,#ffffff0a 70%,var(--k)) border-box}
-.card.on{background:linear-gradient(color-mix(in srgb,var(--k) 22%,#0d1126),#0d1126) padding-box,linear-gradient(var(--k),var(--k)) border-box}
-.card span{font-size:52px;filter:drop-shadow(0 0 18px var(--k));transition:transform .3s}
-.card:hover span{transform:translateY(-8px) scale(1.18) rotate(-8deg)}
-.card b{font-size:23px}
-.card ul{list-style:none;text-align:left;margin:16px 0 4px;font-size:13px;color:var(--mut)}
-.card li{padding:5px 0;border-top:1px solid #ffffff10}
-.card li::before{content:"◆ ";color:var(--k)}
-.card u{display:block;text-decoration:none;margin-top:14px;font-weight:600;color:var(--k)}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
-.timeline div{padding:26px 20px;transition:transform .3s}
-.timeline div:hover{transform:translateY(-8px)}
-.timeline em{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-style:normal;font-weight:800;background:linear-gradient(135deg,var(--b),var(--c));color:#0a0a1a;margin-bottom:16px}
-.timeline small{color:var(--mut);display:block;margin-top:6px}
-.steps{display:flex;justify-content:space-between;margin-bottom:16px;position:relative;z-index:1;font-size:13px;color:var(--mut)}
-.steps span{transition:.3s}.steps span.on{color:#fff;font-weight:600;text-shadow:0 0 16px var(--a)}
-.count{display:block;text-align:right;font-size:11px;opacity:.7}
-.faq{max-width:760px;margin:0 auto 70px;display:grid;gap:12px}
-details{padding:18px 22px;border-radius:18px}
-summary{cursor:pointer;font-weight:600}
-details p{color:var(--mut);margin-top:10px}
-.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:200;pointer-events:none;animation:fall var(--t) linear forwards}
-@keyframes fall{to{translate:var(--x) 108vh;rotate:720deg}}
-@media(max-width:860px){header.hero{grid-template-columns:1fr;text-align:center}.stage{order:-1;max-width:380px;width:100%;margin:auto}.hero .row,.stats{justify-content:center}.timeline{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.timeline{grid-template-columns:1fr}nav{position:static;border-radius:24px;justify-content:center}}
 </style>
 </head>
 <body>
-<div id="loader"><img src="logo.png" alt=""><i></i></div>
-<div id="scroll"></div>
-<i class="shoot" style="top:8%;left:12%"></i><i class="shoot" style="top:25%;left:55%;animation-delay:2.6s"></i><i class="shoot" style="top:4%;left:72%;animation-delay:4.8s"></i>
-<canvas id="sky"></canvas>
-<div class="blob one"></div><div class="blob two"></div><div id="glow"></div>
+<div class="aurora"></div><canvas id="sky"></canvas>
 
 <div class="wrap">
-<nav class="glass">
-  <div class="logo"><img src="logo.png" alt="">MoonMC Network</div>
+<nav>
+  <div class="logo"><img src="logo.png" alt="">🌙 MoonMC Network</div>
   <div class="tools">
-    <button type="button" class="pill" id="server"><i class="dot" id="dot"></i><span id="online">Checking…</span> · mc.moonmc.lk 📋</button>
-    <button type="button" class="pill" id="trackOpen">🔎 Track Application</button>
-    <a class="btn" href="#apply">Apply Now</a>
+    <button class="pill" id="server" type="button"><i class="dot" id="mcDot"></i><span id="mcText">Server</span> · mc.moonmc.lk 📋</button>
+    <a class="pill" href="https://discord.moonmc.lk" target="_blank" rel="noopener"><i class="dot" id="dcDot"></i><span id="dcText">Discord</span></a>
+    <button class="pill" id="trackOpen" type="button">🔎 Track Application</button>
   </div>
 </nav>
 
-<header class="hero">
-  <div>
-    <div class="badge"><i></i> STAFF APPLICATIONS OPEN</div>
-    <h1>Join the<br>Moon Crew</h1>
-    <div class="type">We need a <b id="typed">Developer</b></div>
-    <p>Help us build the best Minecraft community under the moon. Pick your role, show your skills, and join the team.</p>
-    <div class="row">
-      <a class="btn" href="#apply">🚀 Start Application</a>
-      <button class="btn ghost" id="ip" type="button">📋 mc.moonmc.lk</button>
-    </div>
-    <div class="stats">
-      <div class="glass"><strong data-n="5">5</strong><span>Open roles</span></div>
-      <div class="glass"><strong data-n="3">3</strong><span>Easy form steps</span></div>
-      <div class="glass"><strong id="players">–</strong><span>Players online</span></div>
-    </div>
-  </div>
-  <div class="stage" id="stage">
-    <div class="orbit"></div><div class="orbit o2"></div>
-    <img class="hero-logo" src="logo.png" alt="Moon MC Network logo">
-    <div class="cube" style="top:8%;left:6%;--s:44px;--f:#8b5a2b;animation-delay:0s"><i style="--r:0deg"></i><i style="--r:90deg"></i><i style="--r:180deg"></i><i style="--r:270deg"></i><i></i><i></i></div><div class="cube" style="bottom:14%;right:4%;--s:56px;--f:#64748b;animation-delay:-4s"><i style="--r:0deg"></i><i style="--r:90deg"></i><i style="--r:180deg"></i><i style="--r:270deg"></i><i></i><i></i></div><div class="cube" style="bottom:6%;left:14%;--s:30px;--f:#38bdf8;animation-delay:-7s"><i style="--r:0deg"></i><i style="--r:90deg"></i><i style="--r:180deg"></i><i style="--r:270deg"></i><i></i><i></i></div>
-  </div>
+<header>
+  <div class="moon"></div>
+  <img src="logo.png" alt="Moon MC Network logo">
+  <h1>Staff Portal</h1>
+  <p>Join the crew that keeps MoonMC shining. Pick a role, show us your skills, and follow your application live.</p>
+  <div class="row"><a class="btn" href="#roles">Explore Roles</a><a class="btn ghost" href="#apply">Start Application</a></div>
 </header>
-<div class="marquee" aria-hidden="true"><div>🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ 🌙 HELPER ✦ MODERATOR ✦ DEVELOPER ✦ BUILDER ✦ MEDIA ✦ mc.moonmc.lk ✦ </div></div>
 
 <section id="roles" class="reveal">
-  <h2>Choose Your Class</h2><p class="sub">Tap a card to select it and jump to the form</p>
-  <div class="roles">
-    <button type="button" class="card glass" data-role="Helper" style="--k:#fbbf24"><span>🤝</span><b>Helper</b><small>Guide new players and answer tickets</small><br><em>OPEN</em><ul><li>Welcome new players</li><li>Answer tickets</li><li>Report problems</li></ul><u>Apply →</u></button>
-    <button type="button" class="card glass" data-role="Moderator" style="--k:#3b82f6"><span>🛡️</span><b>Moderator</b><small>Keep chat and gameplay fair</small><br><em class="hot">HIGH PRIORITY</em><ul><li>Handle rule breakers</li><li>Screen-share checks</li><li>Keep chat clean</li></ul><u>Apply →</u></button>
-    <button type="button" class="card glass" data-role="Developer" style="--k:#a855f7"><span>⚙️</span><b>Developer</b><small>Plugins, setup and configuration</small><br><em class="hot">HIGH PRIORITY</em><ul><li>Proxy and backend setup</li><li>Plugin configuration</li><li>Performance tuning</li></ul><u>Apply →</u></button>
-    <button type="button" class="card glass" data-role="Builder" style="--k:#22c55e"><span>🏰</span><b>Builder</b><small>Design spawns, maps and events</small><br><em>OPEN</em><ul><li>Spawns and lobbies</li><li>Event maps</li><li>PvP arenas</li></ul><u>Apply →</u></button>
-    <button type="button" class="card glass" data-role="Media" style="--k:#ec4899"><span>🎬</span><b>Media</b><small>Videos, posts and promotions</small><br><em>OPEN</em><ul><li>Videos and shorts</li><li>Social posts</li><li>Event promotion</li></ul><u>Apply →</u></button>
-  </div>
+  <h2>Role Explorer</h2><p class="sub">Choose a role to see its perks and requirements</p>
+  <div class="bento" id="bento"></div>
+  <div class="box" id="explorer" aria-live="polite"></div>
 </section>
 
 <section class="reveal">
-  <h2 style="text-align:center">Your Journey</h2><p class="sub">From application to staff tag</p>
-  <div class="timeline">
-    <div class="glass"><em>1</em><b>Apply</b><small>Fill in the form and save your tracking ID.</small></div>
-    <div class="glass"><em>2</em><b>Review</b><small>The team reads your answers.</small></div>
-    <div class="glass"><em>3</em><b>Ticket chat</b><small>Open a ticket on our Discord to talk with us.</small></div>
-    <div class="glass"><em>4</em><b>Result</b><small>Check your status with Track Application.</small></div>
+  <h2>Meet the Leadership</h2><p class="sub">The people you will work with</p>
+  <div class="team">
+    <div class="box member"><img src="https://mc-heads.net/bust/mewrix15" alt=""><b>mewrix15</b><small>Founder &amp; Lead Developer</small></div>
+    <div class="box member"><img src="https://mc-heads.net/bust/CyberPramu" alt=""><b>Cyber Pramu</b><small>Media Director</small></div>
+    <a class="box member" href="#apply" style="text-decoration:none"><img src="https://mc-heads.net/bust/MHF_Question" alt=""><b>You could be next!</b><small>Open slot</small></a>
   </div>
 </section>
 
 <section id="apply" class="reveal">
-  <h2>Application Form</h2>
-  <form class="form glass" id="form" novalidate>
-    <div class="steps"><span class="on">👤 About you</span><span>💼 Experience</span><span>💬 Questions</span></div>
-    <div class="bar"><div id="prog"></div></div>
+  <h2>Application Wizard</h2><p class="sub">Your draft saves automatically in this browser</p>
+  <form class="box form" id="form" novalidate>
+    <div class="steps"><span>1 · Identity</span><span>2 · Role &amp; Screening</span><span>3 · Scenario &amp; Review</span></div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
-
-    <fieldset class="on">
-      <legend>👤 About you</legend>
-      <div class="about">
-        <div class="skin"><img id="skin" src="https://mc-heads.net/body/MHF_Steve/left" alt="Your Minecraft skin"><div id="skinName">Type your IGN</div></div>
-        <div class="two">
+    <fieldset>
+      <legend>Who are you?</legend>
+      <div class="id">
+        <div class="holo"><img id="skin" src="https://mc-heads.net/body/MHF_Steve/right" alt="Skin preview"><div></div><small id="skinName">Type your IGN</small></div>
+        <div>
           <label>Minecraft username<input name="ign" required maxlength="20" pattern="[A-Za-z0-9_.]{2,20}"></label>
           <label>Discord username<input name="discord" required maxlength="40"></label>
-          <label>Age<input name="age" type="number" min="13" max="80" required></label>
-          <label>Time zone<input name="timezone" value="Asia/Colombo" required maxlength="40"></label>
+          <div class="two">
+            <label>Age<input name="age" type="number" min="13" max="80" required></label>
+            <label>Time zone<input name="timezone" value="Asia/Colombo" required maxlength="40"></label>
+          </div>
         </div>
       </div>
     </fieldset>
-
     <fieldset>
-      <legend>💼 Role & experience</legend>
+      <legend>Role &amp; screening</legend>
       <div class="two">
-        <label>Position<select name="role" required><option value="">Select…</option><option>Helper</option><option>Moderator</option><option>Developer</option><option>Builder</option><option>Media</option></select></label>
+        <label>Position<select name="role" required><option value="">Select…</option></select></label>
         <label>Hours per day<select name="hours" required><option value="">Select…</option><option>1-2</option><option>3-4</option><option>5+</option></select></label>
       </div>
       <label>Your skills and past experience<textarea name="experience" required maxlength="700"></textarea></label>
+      <div id="roleQs"></div>
       <label><span id="proofLabel">Proof / portfolio link (optional)</span><input name="proof" type="url" maxlength="200" placeholder="https://"></label>
     </fieldset>
-
     <fieldset>
-      <legend>💬 Final questions</legend>
-      <div id="roleQs"></div>
-      <label>Why do you want to join Moon MC?<textarea name="why" required maxlength="700"></textarea></label>
-      <label class="check"><input type="checkbox" required> My answers are true and I will follow the server rules.</label>
+      <legend>Scenario &amp; final review</legend>
+      <label>ඔයාගේ යාළුවෙක්ම server rule එකක් කඩනවා දැක්කොත් ඔයා මොකද කරන්නේ?<textarea name="scenario" required maxlength="600"></textarea></label>
+      <label>Why do you want to join MoonMC?<textarea name="why" required maxlength="600"></textarea></label>
+      <div id="review"></div>
+      <label class="check"><input type="checkbox" required> My answers are true. I agree that staff can store and review them.</label>
     </fieldset>
-
-    <div class="nav">
-      <button type="button" class="btn ghost" id="back">← Back</button>
-      <button type="submit" class="btn" id="next">Next →</button>
-    </div>
+    <div class="nav"><button type="button" class="btn ghost" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
     <div id="msg" role="status"></div>
   </form>
 </section>
+
+<section class="reveal">
+  <h2>FAQ</h2><p class="sub">Before you apply</p>
+  <details class="box"><summary>How long does review take?</summary><p>There is no fixed time. Use Track Application to see the latest status.</p></details>
+  <details class="box"><summary>Can cracked players apply?</summary><p>Yes. Premium and offline players can both apply.</p></details>
+  <details class="box"><summary>What happens after acceptance?</summary><p>Open a ticket on our Discord and the team will set up your role.</p></details>
+  <details class="box"><summary>Can I apply again?</summary><p>You can send another application after 24 hours.</p></details>
+</section>
 </div>
-<dialog id="done">
-  <h3>🎉 Application sent!</h3><p>Status: Pending Review</p>
-  <div class="code" id="newId"></div>
-  <button type="button" class="btn" id="copyId">Copy Application ID</button>
-  <p>Keep this ID, then open a ticket on discord.moonmc.lk</p>
-  <button type="button" class="pill" data-close>Close</button>
+<footer>© MoonMC Network · mc.moonmc.lk <button class="pill" id="adminOpen" type="button" aria-label="Admin">🔒</button></footer>
+
+<dialog id="done" class="center">
+  <h2>🎉 Sent!</h2><div class="code" id="newId"></div>
+  <button class="btn" type="button" id="copyId">Copy Application ID</button>
+  <p class="sub" style="margin:14px 0">Keep this ID to track your application.</p>
+  <button class="pill" type="button" data-close>Close</button>
 </dialog>
 <dialog id="track">
-  <h3>🔎 Track Application</h3>
+  <div class="head"><h3>🔎 Track Application</h3><button class="pill" type="button" data-close>✕</button></div>
   <form id="trackForm"><label>Application ID<input id="trackId" placeholder="MOON-XXXXXX" maxlength="11" required></label><button class="btn">Check status</button></form>
-  <p id="trackOut" role="status"></p>
-  <button type="button" class="pill" data-close>Close</button>
+  <div id="trackOut" role="status"></div>
+</dialog>
+<dialog id="admin">
+  <div class="head"><h3>🛡️ Admin Review</h3><button class="pill" type="button" data-close>✕</button></div>
+  <form id="login"><label>Admin key<input id="key" type="password" required autocomplete="current-password"></label><button class="btn">Unlock</button></form>
+  <div id="panel" hidden>
+    <div class="head"><select id="filter" style="width:auto"><option value="">All statuses</option></select><span><button class="pill" type="button" id="refresh">↻ Refresh</button> <button class="pill" type="button" id="logout">Lock</button></span></div>
+    <div id="list"></div>
+    <button class="pill" type="button" id="more" hidden>Load more</button>
+  </div>
+  <p id="adminMsg" role="status"></p>
 </dialog>
 <div id="toast" role="status">Copied! ✓</div>
-<div class="wrap"><section class="reveal">
-  <h2 style="text-align:center">FAQ</h2><p class="sub">Quick answers</p>
-  <div class="faq">
-    <details class="glass"><summary>How old do I need to be?</summary><p>The form accepts ages 13 and up, which is Discord's minimum in most countries.</p></details>
-    <details class="glass"><summary>How do I check my application?</summary><p>Press Track Application at the top and enter your MOON ID.</p></details>
-    <details class="glass"><summary>Can I apply again?</summary><p>You can send another application after 24 hours.</p></details>
-    <details class="glass"><summary>Is my form saved if I close the page?</summary><p>Yes, your draft stays in this browser until you submit it.</p></details>
-  </div>
-</section></div>
-<footer>© Moon MC Network · mc.moonmc.lk</footer>
 
 <script>
-// Cloudflare Worker that forwards applications to Discord
 const ENDPOINT = "https://moonmc-apply.moonmcnetwork895.workers.dev";
-
+const DISCORD_GUILD = "1465595180005589036";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}}, del(k){try{localStorage.removeItem(k)}catch{}}};
+
+const COMMON = ["Custom in-game prefix","Staff commands","Beta access to Moon Client","Priority support"];
+const MOD_QS = [["කෙනෙක් chat එකේ වෙන server එකක IP spam කරමින් අනිත් අයට බනිනවා. ඔයා කරන්නේ මොකක්ද?"],["Screen-share / cheat detection ගැන ඔයාගේ දැනුම මොකක්ද?"],["Support ticket එකක් handle කරන්නේ කොහොමද?"]];
+const ROLES = {
+  Helper:{icon:"🤝",k:"#fbbf24",tag:"OPEN",text:"Guide new players and answer tickets",req:["Age 13 or above","Discord account","Patient and friendly"],q:MOD_QS},
+  Moderator:{icon:"🛡️",k:"#3b82f6",tag:"HIGH PRIORITY",text:"Keep chat and gameplay fair",req:["Age 13 or above","Knows the server rules","Can do screen-shares"],q:MOD_QS},
+  Developer:{icon:"⚙️",k:"#a855f7",tag:"HIGH PRIORITY",text:"Proxy, plugins and performance",req:["Paper / Purpur knowledge","Velocity or BungeeCord","Plugin configuration"],q:[["Velocity / BungeeCord proxy එකකට Purpur/Paper backend server එකක් connect කරද්දී player-info-forwarding configure කරන්නේ කොහොමද?"],["Server එකේ TPS අඩු වුණොත් හේතුව හොයාගෙන fix කරන්න පාවිච්චි කරන tools/commands මොනවද?"],["LuckPerms, EssentialsX, LiteBans, AuthMe වලින් ඔයාට හොඳටම configure කරන්න පුළුවන් මොනවද?"]]},
+  Builder:{icon:"🏰",k:"#22c55e",tag:"OPEN",text:"Spawns, maps and event arenas",req:["WorldEdit or similar tools","Portfolio link","Creative eye"],q:[["WorldEdit / Axiom / Arceon experience එක කොහොමද?"],["ඔයා කැමති build styles මොනවද? (Medieval, Fantasy, PvP Arenas…)"]]},
+  Media:{icon:"🎬",k:"#ec4899",tag:"OPEN",text:"Videos, posts and promotions",req:["YouTube or TikTok channel","Basic video editing","Regular uploads"],q:[["YouTube / TikTok channel link","url"],["Video එකකට average views කීයද?","text"],["MoonMC වෙනුවෙන් හදන්න පුළුවන් content ideas මොනවද?"]]}
+};
+
 const form = $("#form"), sets = $$("fieldset"), msg = $("#msg");
 let step = 0;
 
-function show(n){
-  step = n;
-  sets.forEach((f,i)=>f.classList.toggle("on", i===n));
-  $$(".steps span").forEach((x,i)=>x.classList.toggle("on", i===n));
-  $("#prog").style.width = (n+1)/sets.length*100 + "%";
-  $("#back").style.visibility = n ? "visible" : "hidden";
-  $("#next").textContent = n === sets.length-1 ? "Submit 🚀" : "Next →";
+/* roles */
+$("#bento").innerHTML = Object.entries(ROLES).map(([n,r])=>`<button type="button" class="box role" data-role="${n}" style="--k:${r.k}"><span class="tag ${r.tag==="OPEN"?"":"hot"}">${r.tag}</span><i>${r.icon}</i><b>${n}</b><small>${r.text}</small></button>`).join("");
+form.role.innerHTML += Object.keys(ROLES).map(n=>`<option>${n}</option>`).join("");
+function explore(n){
+  const r = ROLES[n], x = $("#explorer"), list = a => a.map(v=>`<li>${v}</li>`).join("");
+  x.style.setProperty("--k", r.k);
+  x.innerHTML = `<div><h3>${r.icon} ${n} perks</h3><ul>${list(COMMON)}</ul></div><div><h3>Minimum requirements</h3><ul>${list(r.req)}</ul></div><button type="button" class="btn" id="choose">Apply for this Role →</button>`;
+  $("#choose").onclick = () => { pick(n); save(); show(sets[0].querySelector(":invalid") ? 0 : 1); $("#apply").scrollIntoView(); };
+  $$(".role").forEach(c=>c.classList.toggle("on", c.dataset.role===n));
 }
-show(0);
-$("#back").onclick = () => show(step-1);
+$$(".role").forEach(c=>c.onclick=()=>explore(c.dataset.role));
+explore("Developer");
 
-const MOD_QS = [
-  ["කෙනෙක් chat එකේ වෙන server එකක IP spam කරමින් අනිත් අයට බනිනවා. ඔයා කරන්නේ මොකක්ද?"],
-  ["Screen-share / cheat detection ගැන ඔයාගේ දැනුම මොකක්ද?"],
-  ["Support ticket එකක් handle කරන්නේ කොහොමද?"]];
-const QS = {
-  Helper: MOD_QS, Moderator: MOD_QS,
-  Developer: [
-    ["Velocity / BungeeCord proxy එකකට Purpur/Paper backend server එකක් connect කරද්දී player-info-forwarding configure කරන්නේ කොහොමද?"],
-    ["Server එකේ TPS අඩු වුණොත් හේතුව හොයාගෙන fix කරන්න පාවිච්චි කරන tools/commands මොනවද?"],
-    ["LuckPerms, EssentialsX, LiteBans, AuthMe වලින් ඔයාට හොඳටම configure කරන්න පුළුවන් මොනවද?"]],
-  Builder: [
-    ["WorldEdit / Axiom / Arceon experience එක කොහොමද?"],
-    ["ඔයා කැමති build styles මොනවද? (Medieval, Fantasy, PvP Arenas…)"]],
-  Media: [
-    ["YouTube / TikTok channel link", "url"],
-    ["Video එකකට average views කීයද?", "text"],
-    ["MoonMC වෙනුවෙන් හදන්න පුළුවන් content ideas මොනවද?"]]
-};
-function questions(role){
-  $("#roleQs").innerHTML = (QS[role]||[]).map(([q,type],i)=>`<label>${q}${type
-    ? `<input name="q${i+1}" type="${type}" required maxlength="200">`
-    : `<textarea name="q${i+1}" required maxlength="700"></textarea>`}</label>`).join("");
-  form.proof.required = role === "Builder";
-  $("#proofLabel").textContent = role === "Builder" ? "Portfolio / screenshot link (required)" : "Proof / portfolio link (optional)";
+function pick(n){
+  if (form.role.dataset.shown === n) return;
+  form.role.value = n; form.role.dataset.shown = n;
+  $("#roleQs").innerHTML = (ROLES[n]?.q || []).map(([q,type],i)=>`<label>${q}${type?`<input name="q${i+1}" type="${type}" required maxlength="200">`:`<textarea name="q${i+1}" required maxlength="700"></textarea>`}</label>`).join("");
+  form.proof.required = n === "Builder";
+  $("#proofLabel").textContent = n === "Builder" ? "Portfolio / screenshot link (required)" : "Proof / portfolio link (optional)";
 }
+form.role.onchange = () => { pick(form.role.value); save(); };
 
-const DAY = 864e5, KEY = "moonmc-applied";
-const store = { get(){ try{ return +localStorage.getItem(KEY) || 0 }catch{ return 0 } }, set(){ try{ localStorage.setItem(KEY, Date.now()) }catch{} } };
-function wait(){
-  const left = store.get() + DAY - Date.now();
-  return left > 0 ? `⏳ You already applied. Try again in ${Math.floor(left/36e5)}h ${Math.ceil(left%36e5/6e4)}m.` : "";
-}
-msg.textContent = wait();
-
-form.onsubmit = async e => {
-  e.preventDefault();
-  if (wait()) return void (msg.textContent = wait());
-  const bad = [...sets[step].querySelectorAll("input,select,textarea")].find(el => !el.checkValidity());
-  if (bad) return bad.reportValidity();
-  if (step < sets.length-1) return show(step+1);
-  const invalid = [...form.elements].find(el => !el.checkValidity() && el.closest("fieldset"));
-  if (invalid){ show(sets.indexOf(invalid.closest("fieldset"))); return invalid.reportValidity(); }
-  const data = Object.fromEntries(new FormData(form));
-  const btn = $("#next");
-  btn.disabled = true; msg.textContent = "Sending…";
-  try {
-    const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-    if (!r.ok) throw new Error(r.status);
-    const out = await r.json();
-    store.set(); form.reset(); show(0); pick(""); skin("");
-    msg.textContent = wait();
-    clearDraft(); party(); $("#newId").textContent = out.id; $("#done").showModal();
-  } catch {
-    msg.textContent = "❌ Could not send your application. Wait a minute and try again, or open a ticket on our Discord.";
-  }
-  btn.disabled = false;
-};
-
+/* skin */
 let timer;
 function skin(name){
   const ok = /^[A-Za-z0-9_.]{2,20}$/.test(name);
-  $("#skin").src = `https://mc-heads.net/body/${ok ? encodeURIComponent(name) : "MHF_Steve"}/left`;
+  $("#skin").src = `https://mc-heads.net/body/${ok?encodeURIComponent(name):"MHF_Steve"}/right`;
   $("#skinName").textContent = ok ? name : "Type your IGN";
 }
-$("#skin").onerror = e => { e.target.onerror = null; e.target.src = "https://mc-heads.net/body/MHF_Steve/left"; };
-form.ign.oninput = () => { clearTimeout(timer); timer = setTimeout(()=>skin(form.ign.value.trim()), 500); };
+form.ign.oninput = () => { clearTimeout(timer); timer = setTimeout(()=>skin(form.ign.value.trim()),500); };
 
-async function copy(text){
-  try{ await navigator.clipboard.writeText(text); }catch{ return; }
-  $("#toast").classList.add("on"); setTimeout(()=>$("#toast").classList.remove("on"), 1500);
+/* wizard + draft */
+const DRAFT = "moonmc-draft", KEY = "moonmc-applied";
+function save(){ const d = Object.fromEntries(new FormData(form)); delete d.website; store.set(DRAFT, JSON.stringify(d)); }
+form.addEventListener("input", save);
+function show(n){
+  step = n;
+  sets.forEach((f,i)=>f.classList.toggle("on", i===n));
+  $$(".steps span").forEach((s,i)=>s.classList.toggle("on", i<=n));
+  $("#back").style.visibility = n ? "visible" : "hidden";
+  $("#next").textContent = n === 2 ? "Submit 🚀" : "Next →";
+  if (n === 2) $("#review").innerHTML = [["IGN",form.ign.value],["Discord",form.discord.value],["Role",form.role.value],["Hours",form.hours.value]].map(([a,b])=>`<span class="pill">${a}: ${esc(b||"-")}</span>`).join("");
 }
-$("#ip").onclick = $("#server").onclick = () => copy("mc.moonmc.lk");
-$("#copyId").onclick = () => copy($("#newId").textContent);
+try {
+  const d = JSON.parse(store.get(DRAFT));
+  if (d) { if (ROLES[d.role]) pick(d.role); for (const [k,v] of Object.entries(d)) if (form.elements[k]) form.elements[k].value = v; skin(d.ign||""); }
+} catch {}
+show(0);
+$("#back").onclick = () => show(step-1);
+function wait(){
+  const left = (+store.get(KEY)||0) + 864e5 - Date.now();
+  return left > 0 ? `⏳ You already applied. Try again in ${Math.floor(left/36e5)}h ${Math.floor(left%36e5/6e4)}m.` : "";
+}
+msg.textContent = wait();
+const invalid = el => [...el.querySelectorAll("input,select,textarea")].find(x=>!x.checkValidity());
+form.onsubmit = async e => {
+  e.preventDefault();
+  let bad = invalid(sets[step]);
+  if (bad) return bad.reportValidity();
+  if (step < 2) return show(step+1);
+  const i = sets.findIndex(invalid);
+  if (i >= 0) { show(i); return invalid(sets[i]).reportValidity(); }
+  if (wait()) return void (msg.textContent = wait());
+  const btn = $("#next"); btn.disabled = true; msg.textContent = "Sending…";
+  try {
+    const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    if (!r.ok) throw new Error(r.status);
+    const out = await r.json();
+    store.set(KEY, Date.now()); store.del(DRAFT); form.reset(); form.role.dataset.shown = ""; pick(""); skin(""); show(0);
+    msg.textContent = wait(); $("#newId").textContent = out.id; $("#done").showModal(); party();
+  } catch { msg.textContent = "❌ Could not send. Wait a minute and try again, or open a ticket on our Discord."; }
+  btn.disabled = false;
+};
+function party(){
+  for (let i=0;i<130;i++){
+    const c = document.createElement("i"); c.className = "confetti";
+    c.style.cssText = `left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 65%);animation-delay:${Math.random()*.7}s`;
+    $("#done").append(c); setTimeout(()=>c.remove(),4200);
+  }
+}
+
+/* tracking */
 $("#trackOpen").onclick = () => $("#track").showModal();
-$$("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 $("#trackForm").onsubmit = async e => {
   e.preventDefault();
   const out = $("#trackOut"); out.textContent = "Checking…";
   try {
-    const r = await fetch(ENDPOINT + "?id=" + encodeURIComponent($("#trackId").value.trim().toUpperCase()));
-    const d = await r.json();
-    out.textContent = r.ok ? `${d.role}: ${d.status} (sent ${new Date(d.created).toLocaleDateString()})` : "No application found with that ID.";
+    const r = await fetch(`${ENDPOINT}?id=${encodeURIComponent($("#trackId").value.trim().toUpperCase())}`);
+    if (r.status === 404 || r.status === 400) return void (out.textContent = "No application found with that ID.");
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(), final = ["Interview","Accepted","Rejected"].includes(d.status);
+    const color = {Interview:"#38bdf8",Accepted:"#22c55e",Rejected:"#ef4444"}[d.status] || "#22c55e";
+    const steps = [["Submitted",true],["Under Review",d.status!=="Pending Review"],[final?d.status:"Interview / Accepted / Rejected",final]];
+    out.innerHTML = `<p style="margin-top:16px"><b>${esc(d.role)}</b> · ${esc(new Date(d.created).toLocaleDateString())}</p><ul class="line">${steps.map(([t,on],i)=>`<li class="${on?"done":""}"${i===2?` style="--k:${color}"`:""}>${esc(t)}</li>`).join("")}</ul>${d.note?`<div class="note">${esc(d.note)}</div>`:""}`;
   } catch { out.textContent = "Could not check right now. Try again."; }
 };
 
+/* admin */
+const STATUSES = ["Pending Review","Under Review","Interview","Accepted","Rejected"];
+let key = "", apps = [], total = 0;
+try { key = sessionStorage.getItem("moonmc-admin") || ""; } catch {}
+$("#filter").innerHTML += STATUSES.map(s=>`<option>${s}</option>`).join("");
+async function api(path, body){
+  const r = await fetch(ENDPOINT+path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+key,...(body&&{"Content-Type":"application/json"})},body:body&&JSON.stringify(body)});
+  if (r.status === 401) { lock(); throw new Error("Wrong admin key."); }
+  if (!r.ok) throw new Error("Request failed ("+r.status+").");
+  return r.json();
+}
+function lock(){ key = ""; apps = []; try{sessionStorage.removeItem("moonmc-admin")}catch{} $("#list").innerHTML = ""; $("#panel").hidden = true; $("#login").hidden = false; }
+async function load(more){
+  $("#adminMsg").textContent = "Loading…";
+  try {
+    const d = await api("/admin/list?offset="+(more?apps.length:0));
+    apps = more ? apps.concat(d.apps) : d.apps; total = d.total;
+    try{sessionStorage.setItem("moonmc-admin",key)}catch{}
+    $("#login").hidden = true; $("#panel").hidden = false; render();
+    $("#adminMsg").textContent = total ? `${apps.length} of ${total} loaded` : "No applications yet.";
+  } catch (e) { $("#adminMsg").textContent = e.message; }
+}
+function render(){
+  const f = $("#filter").value;
+  $("#list").innerHTML = apps.filter(a=>!f||a.status===f).map(a=>`<details class="app" data-id="${esc(a.id)}">
+    <summary><img src="https://mc-heads.net/avatar/${encodeURIComponent(a.ign||"MHF_Steve")}" alt=""><b>${esc(a.ign||"(old record)")}</b><span style="color:${ROLES[a.role]?.k}">${esc(a.role)}</span><small>${esc(a.id)}</small><span class="pill st">${esc(a.status)}</span></summary>
+    <dl>${(a.answers||[]).map(x=>`<div><dt>${esc(x.name)}</dt><dd>${esc(x.value)}</dd></div>`).join("") || "<div>No saved answers. Check the Discord message.</div>"}</dl>
+    <label>Note to applicant (optional)<textarea maxlength="500">${esc(a.note)}</textarea></label>
+    <div class="row" style="justify-content:flex-start">
+      <button type="button" class="pill" data-set="Under Review">👀 Under Review</button>
+      <button type="button" class="pill" data-set="Accepted">✅ Accept</button>
+      <button type="button" class="pill" data-set="Interview">💬 Invite to Interview</button>
+      <button type="button" class="pill" data-set="Rejected">❌ Reject</button>
+    </div></details>`).join("");
+  $("#more").hidden = apps.length >= total;
+}
+$("#list").onclick = async e => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  const card = b.closest(".app"), app = apps.find(a=>a.id===card.dataset.id), note = card.querySelector("textarea").value;
+  b.disabled = true;
+  try {
+    await api("/admin/update",{id:app.id,status:b.dataset.set,note});
+    app.status = b.dataset.set; app.note = note;
+    card.querySelector(".st").textContent = app.status;
+    $("#adminMsg").textContent = `${app.id} → ${app.status} ✓`;
+  } catch (err) { $("#adminMsg").textContent = err.message; }
+  b.disabled = false;
+};
+$("#login").onsubmit = e => { e.preventDefault(); key = $("#key").value.trim(); $("#key").value = ""; load(); };
+$("#filter").onchange = render;
+$("#refresh").onclick = () => load();
+$("#more").onclick = () => load(true);
+$("#logout").onclick = lock;
+function openAdmin(){ $("#admin").showModal(); if (key) load(); }
+$("#adminOpen").onclick = openAdmin;
+const route = () => { if (location.hash === "#admin" && !$("#admin").open) openAdmin(); };
+addEventListener("hashchange", route); route();
+
+/* common */
+$$("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#admin").addEventListener("close",()=>{ if (location.hash==="#admin") history.replaceState(null,"",location.pathname); });
+async function copy(t){ try{await navigator.clipboard.writeText(t)}catch{return} $("#toast").classList.add("on"); setTimeout(()=>$("#toast").classList.remove("on"),1500); }
+$("#server").onclick = () => copy("mc.moonmc.lk");
+$("#copyId").onclick = () => copy($("#newId").textContent);
 fetch("https://api.mcsrvstat.us/3/mc.moonmc.lk").then(r=>r.json()).then(d=>{
-  $("#dot").classList.add(d.online ? "up" : "down");
-  $("#players").textContent = d.online ? d.players?.online ?? 0 : "Off";
-  $("#online").textContent = d.online ? `${d.players?.online ?? 0} online` : "Offline";
-}).catch(()=>$("#online").textContent = "Server");
-
-function pick(role){
-  form.role.value = role;
-  questions(role);
-  $$(".card").forEach(c=>c.classList.toggle("on", c.dataset.role===role));
-}
-$$(".card").forEach(c=>{
-  c.onclick = () => { pick(c.dataset.role); counters(); saveDraft(); $("#apply").scrollIntoView(); };
-  c.addEventListener("pointermove", e=>{
-    const r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
-    c.style.transform=`perspective(700px) rotateX(${(.5-y/r.height)*14}deg) rotateY(${(x/r.width-.5)*14}deg) translateY(-6px)`;
-  });
-  c.addEventListener("pointerleave", ()=>c.style.transform="");
+  if (d.online) $("#mcDot").classList.add("up");
+  $("#mcText").textContent = d.online ? `${d.players?.online ?? 0} online` : "Offline";
+}).catch(()=>{});
+fetch(`https://discord.com/api/guilds/${DISCORD_GUILD}/widget.json`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  $("#dcDot").classList.add("up"); $("#dcText").textContent = `Discord · ${d.presence_count} online`;
+}).catch(()=>{});
+document.addEventListener("pointermove",e=>{
+  const b = e.target.closest?.(".box"); if (!b) return;
+  const r = b.getBoundingClientRect(); b.style.setProperty("--x",e.clientX-r.left+"px"); b.style.setProperty("--y",e.clientY-r.top+"px");
 });
-form.role.onchange = () => pick(form.role.value);
-
-$$(".card,.form").forEach(el=>el.addEventListener("pointermove",e=>{
-  const r=el.getBoundingClientRect();
-  el.style.setProperty("--x",e.clientX-r.left+"px");
-  el.style.setProperty("--y",e.clientY-r.top+"px");
-}));
-addEventListener("pointermove",e=>{$("#glow").style.left=e.clientX+"px";$("#glow").style.top=e.clientY+"px"});
-
-// loader, scroll bar, typing, parallax
-const hideLoader = () => setTimeout(()=>$("#loader").classList.add("off"), 700);
-document.readyState === "complete" ? hideLoader() : addEventListener("load", hideLoader);
-addEventListener("scroll",()=>{$("#scroll").style.width = scrollY/(document.documentElement.scrollHeight-innerHeight)*100+"%"},{passive:true});
-const words=["Developer","Moderator","Builder","Helper","Content Creator"]; let wi=0, ci=words[0].length, del=true;
-(function type(){
-  const w=words[wi]; ci+=del?-1:1; $("#typed").textContent=w.slice(0,ci);
-  let t=del?45:90;
-  if(!del&&ci===w.length){del=true;t=1500} else if(del&&ci===0){del=false;wi=(wi+1)%words.length}
-  setTimeout(type,t);
-})();
-addEventListener("pointermove",e=>{
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  $("#stage").style.transform=`perspective(900px) rotateY(${(e.clientX/innerWidth-.5)*14}deg) rotateX(${(.5-e.clientY/innerHeight)*10}deg)`;
-});
-
-// character counters and draft autosave
-const DRAFT="moonmc-draft";
-function counters(){
-  $$("textarea").forEach(t=>{
-    let c=t.nextElementSibling;
-    if(!c){c=document.createElement("small");c.className="count";t.after(c)}
-    c.textContent=t.value.length+"/"+t.maxLength;
-  });
-}
-function saveDraft(){ try{localStorage.setItem(DRAFT,JSON.stringify(Object.fromEntries(new FormData(form))))}catch{} }
-function clearDraft(){ try{localStorage.removeItem(DRAFT)}catch{} counters(); }
-form.addEventListener("input",()=>{counters();saveDraft()});
-form.role.addEventListener("change",counters);
-try{
-  const d=JSON.parse(localStorage.getItem(DRAFT));
-  if(d){
-    if(d.role) pick(d.role);
-    for(const [k,v] of Object.entries(d)) if(k!=="website" && form.elements[k]) form.elements[k].value=v;
-    skin(d.ign||"");
-  }
-}catch{}
-counters();
-function party(){
-  for(let i=0;i<140;i++){
-    const c=document.createElement("i"); c.className="confetti";
-    c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 65%);--t:${2+Math.random()*2}s;--x:${Math.random()*200-100}px;animation-delay:${Math.random()*.6}s`;
-    $("#done").append(c); setTimeout(()=>c.remove(),5000);
-  }
-}
-
-const io = new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.08});
+const io = new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.05});
 $$(".reveal").forEach(el=>io.observe(el));
 
-// stars + falling snow
-const cv=$("#sky"), g=cv.getContext("2d");
-const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let W,H,dots=[];
-function size(){
-  W=cv.width=innerWidth; H=cv.height=innerHeight;
-  dots=Array.from({length:Math.min(170,W/7)},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,v:i%3?0:Math.random()*.5+.2,p:Math.random()*6}));
-}
+const cv = $("#sky"), g = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,dots;
+function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; dots=Array.from({length:Math.min(150,W/8)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.3,v:Math.random()*.25+.05,p:Math.random()*6})); }
 addEventListener("resize",size); size();
 (function draw(t=0){
-  g.clearRect(0,0,W,H); g.fillStyle="#fff";
-  for(const d of dots){
-    if(d.v){d.y=(d.y+d.v)%H; d.x+=Math.sin(t/900+d.p)*.25}
-    g.globalAlpha=.35+.55*Math.abs(Math.sin(t/1200+d.p));
-    g.beginPath(); g.arc(d.x,d.y,d.r,0,7); g.fill();
-  }
-  if(!calm) requestAnimationFrame(draw);
+  g.clearRect(0,0,W,H); g.fillStyle="#dbeafe";
+  for (const d of dots){ d.y=(d.y-d.v+H)%H; g.globalAlpha=.25+.6*Math.abs(Math.sin(t/1300+d.p)); g.beginPath(); g.arc(d.x+Math.sin(t/2000+d.p)*14,d.y,d.r,0,7); g.fill(); }
+  if (!calm) requestAnimationFrame(draw);
 })();
 </script>
 </body>

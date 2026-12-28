@@ -2,7 +2,7 @@ name = "moonmc-apply"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
-# WEBHOOK is a Cloudflare secret; set it with: npx wrangler secret put WEBHOOK
+# Secrets (set in Cloudflare): WEBHOOK, ADMIN_KEY
 [[kv_namespaces]]
 binding = "APPS"
 id = "ba4b1dd7cb094c1c8948302eaf7c1115"
